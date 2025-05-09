@@ -77,7 +77,8 @@ public class Login extends javax.swing.JPanel {
 
         connecter.setBackground(new java.awt.Color(0, 51, 51));
         connecter.setForeground(new java.awt.Color(255, 255, 255));
-        connecter.setText("Connecter");
+        connecter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/lock1.png"))); // NOI18N
+        connecter.setText("Verifier");
         connecter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         connecter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -92,6 +93,7 @@ public class Login extends javax.swing.JPanel {
 
         button2.setBackground(new java.awt.Color(153, 51, 0));
         button2.setForeground(new java.awt.Color(255, 255, 255));
+        button2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         button2.setText("Quitter");
         button2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button2.addActionListener(new java.awt.event.ActionListener() {
@@ -150,7 +152,7 @@ public class Login extends javax.swing.JPanel {
                 .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(44, 44, 44)
                 .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);

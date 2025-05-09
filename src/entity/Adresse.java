@@ -18,14 +18,14 @@ public class Adresse {
     private java.lang.String Carreau;
 
     //Attributes Association
-    private Quartier Habiter;
+    private String Habiter;
     ConnectDb connexion = new ConnectDb();
 
     //Operations
     public Adresse() {
     }
 
-    public Adresse(String Lot, String Plle, String Carreau, Quartier Habiter) {
+    public Adresse(String Lot, String Plle, String Carreau, String Habiter) {
         this.Lot = Lot;
         this.Plle = Plle;
         this.Carreau = Carreau;
@@ -45,7 +45,7 @@ public class Adresse {
         return Carreau;
     }
 
-    public Quartier getHabiter() {
+    public String getHabiter() {
         return Habiter;
     }
 
@@ -62,14 +62,21 @@ public class Adresse {
         this.Carreau = Carreau;
     }
 
-    public void setHabiter(Quartier Habiter) {
+    public void setHabiter(String Habiter) {
         this.Habiter = Habiter;
     }
 
     public void insertAll() throws SQLException {
-        connexion.OpenCon();
-        String query = "INSERT INTO ADRESSE(LOT, IDQUARTIER, PLLE, CARREAU) VALUES(?,?,?,?)";
-        java.sql.PreparedStatement pre = connexion.Prepare(query);
+        java.sql.Connection con = connexion.OpenCon();
+        String query = "INSERT INTO ADRESSE(LOT, QUARTIER, PLLE, CARREAU) VALUES(?,?,?,?)";
+        java.sql.PreparedStatement pre = con.prepareStatement(query);
+
+        pre.setString(1, this.getLot());
+        pre.setString(2, this.getHabiter());
+        pre.setString(3, this.getPlle());
+        pre.setString(4, this.getCarreau());
+        pre.executeUpdate();
+        con.close();
     }
 
 } //End Class Adresse

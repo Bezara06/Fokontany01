@@ -16,6 +16,7 @@ public class PERE {
     private java.lang.String nom;
     private java.lang.String prenom;
     private java.lang.String dateDeNaissance;
+
     //Attributes Association
     private Parent Parent;
 
@@ -81,24 +82,31 @@ public class PERE {
     }
 
     public void insertAll() throws SQLException {
-        Connection con = ConnectDb.OpenCon();
-        /*Statement stat = con.createStatement();
-        stat.executeQuery("select count(idparent) INTO @id From parent; INSERT into parent values(@id);");*/
-        Statement sta = con.createStatement();
-        ResultSet idPs = sta.executeQuery("select count(idparent) INTO @id From parent; SELECT @id;");
-        int idP = 0;
-        while (idPs.next()) {
-            idP = idPs.getInt(1) - 1;
-            System.out.println(idP);
+        Integer idP = 0;
+
+        java.sql.Connection con1 = ConnectDb.OpenCon();
+        java.sql.Statement stat1 = con1.createStatement();
+        stat1.executeUpdate("INSERT INTO parent(IDPARENT) SELECT COUNT(IDPARENT) FROM parent;");
+        con1.close();
+
+        java.sql.Connection con2 = ConnectDb.OpenCon();
+        java.sql.Statement stat2 = con2.createStatement();
+        java.sql.ResultSet res = stat2.executeQuery("SELECT COUNT(IDPARENT) AS ID FROM parent");
+        while (res.next()) {
+            idP = res.getInt("ID") - 1;
         }
-        /*String query = "INSERT INTO pere(IDPARENT, SEXE, NOM, PRENOM, DATEDENAISSANCE) VALUES(?,?,?,?,?);";
-        PreparedStatement stats = ConnectDb.Prepare(query);
-        stats.setInt(1, idP);
-        stats.setString(2, this.getSexe());
-        stats.setString(3, this.getNom());
-        stats.setString(4, this.getPrenom());
-        stats.setString(5, this.getDateDeNaissance());
-        stats.executeUpdate();*/
+        con2.close();
+
+        java.sql.Connection con3 = ConnectDb.OpenCon();
+        String query = "INSERT INTO pere(SEXE, NOM, PRENOM, DATEDENAISSANCE, IDPARENT) VALUES(?,?,?,?,?);";
+        java.sql.PreparedStatement pre = con3.prepareStatement(query);
+        pre.setString(1, this.getSexe());
+        pre.setString(2, this.nom);
+        pre.setString(3, this.prenom);
+        pre.setString(4, this.dateDeNaissance);
+        pre.setInt(5, idP);
+        pre.executeUpdate();
+        con3.close();
     }
 
     public void insertSome(String commande, Integer nbrParam) {

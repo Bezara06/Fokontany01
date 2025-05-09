@@ -1,9 +1,6 @@
 package entity;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 /**
  * ************************************************************************
@@ -19,12 +16,18 @@ public class MERE {
     private java.lang.String nom;
     private java.lang.String prenom;
     private java.lang.String dateDeNaissance;
-    public ConnectDb connexion = new ConnectDb();
     //Attributes Association
     private Parent Parent_2;
 
     //Operations
     public MERE() {
+    }
+
+    public MERE(String Sexe, String nom, String prenom, String dateDeNaissance) {
+        this.Sexe = Sexe;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.dateDeNaissance = dateDeNaissance;
     }
 
     public MERE(String Sexe, String nom, String prenom, String dateDeNaissance, Parent Parent_2) {
@@ -78,23 +81,26 @@ public class MERE {
     }
 
     public void insertAll() throws SQLException {
-        connexion.OpenCon();
-        connexion.CreatStatements();
-        Statement stat = connexion.getStat();
-        stat.executeQuery("select count(idparent) INTO @id From parent; INSERT into parent values(@id);");
-        ResultSet idPs = stat.executeQuery("select count(idparent) INTO @id From parent;");
-        int idP = 0;
-        while (idPs.next()) {
-            idP = idPs.getInt(1) - 1;
+        Integer idP = 0;
+
+        java.sql.Connection con2 = ConnectDb.OpenCon();
+        java.sql.Statement stat2 = con2.createStatement();
+        java.sql.ResultSet res = stat2.executeQuery("SELECT COUNT(IDPARENT) AS ID FROM parent");
+        while (res.next()) {
+            idP = res.getInt("ID") - 1;
         }
-        String query = "INSERT INTO mere(IDPARENT, SEXE, NOM, PRENOM, DATEDENAISSANCE) VALUES(?,?,?,?,?);";
-        PreparedStatement stats = connexion.Prepare(query);
-        stats.setInt(1, idP);
-        stats.setString(2, this.getSexe());
-        stats.setString(3, this.getNom());
-        stats.setString(4, this.getPrenom());
-        stats.setString(5, this.getDateDeNaissance());
-        stats.executeUpdate();
+        con2.close();
+
+        java.sql.Connection con3 = ConnectDb.OpenCon();
+        String query = "INSERT INTO mere(SEXE, NOM, PRENOM, DATEDENAISSANCE, IDPARENT) VALUES(?,?,?,?,?);";
+        java.sql.PreparedStatement pre = con3.prepareStatement(query);
+        pre.setString(1, this.getSexe());
+        pre.setString(2, this.nom);
+        pre.setString(3, this.prenom);
+        pre.setString(4, this.dateDeNaissance);
+        pre.setInt(5, idP);
+        pre.executeUpdate();
+        con3.close();
     }
 
 } //End Class MERE

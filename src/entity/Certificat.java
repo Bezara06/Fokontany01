@@ -1,5 +1,7 @@
 package entity;
 
+import java.sql.*;
+
 /**
  * ************************************************************************
  * Source File	: Certificat.java Author : Anniella Project name :
@@ -23,6 +25,17 @@ public class Certificat {
 
     //Operations
     public Certificat() {
+    }
+
+    public Certificat(Integer idCertificat) {
+        this.idCertificat = idCertificat;
+    }
+
+    public Certificat(Integer idCertificat, Integer PrixCertificat, TypeCertificat posseder, Motif contenir) {
+        this.idCertificat = idCertificat;
+        this.PrixCertificat = PrixCertificat;
+        this.posseder = posseder;
+        this.contenir = contenir;
     }
 
     public Certificat(Integer idCertificat, Integer PrixCertificat, Facture[] Facture, TypeCertificat posseder, Motif contenir) {
@@ -75,5 +88,10 @@ public class Certificat {
         this.contenir = contenir;
     }
 
+    public void insertAll() throws SQLException {
+        final String query = "INSERT INTO certificat (IDTYPECERTIFICAT,IDMOTIF,PRIXCERTIFICAT) VALUES(?,?,?);";
+        Connection con = ConnectDb.OpenCon();
+        PreparedStatement pre = con.prepareStatement(query);
+    }
 } //End Class Certificat
 

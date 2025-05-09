@@ -4,9 +4,8 @@
  */
 package Fenetre;
 
+import entity.*;
 import java.sql.*;
-import entity.PERE;
-import entity.Parent;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -20,6 +19,7 @@ public class SaisieParent extends javax.swing.JPanel {
      * Creates new form SaisieParent
      */
     PERE pere;
+    entity.MERE mere;
     Parent parent;
 
     public SaisieParent() throws SQLException {
@@ -110,7 +110,7 @@ public class SaisieParent extends javax.swing.JPanel {
         jPanel4.setOpaque(false);
 
         nomM.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        nomM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        nomM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
         nomM.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 nomMActionPerformed(evt);
@@ -118,13 +118,14 @@ public class SaisieParent extends javax.swing.JPanel {
         });
 
         prenomM.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        prenomM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        prenomM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         dateNaisM.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        dateNaisM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        dateNaisM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         sexeM.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         sexeM.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Féminin" }));
+        sexeM.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -196,7 +197,7 @@ public class SaisieParent extends javax.swing.JPanel {
         jPanel6.setOpaque(false);
 
         nomP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        nomP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        nomP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
         nomP.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 nomPActionPerformed(evt);
@@ -204,13 +205,14 @@ public class SaisieParent extends javax.swing.JPanel {
         });
 
         prenomP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        prenomP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        prenomP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         dateNaisP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        dateNaisP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 0, 0)));
+        dateNaisP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         sexeP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         sexeP.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Masculin" }));
+        sexeP.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -284,6 +286,7 @@ public class SaisieParent extends javax.swing.JPanel {
 
         button2.setBackground(new java.awt.Color(153, 51, 0));
         button2.setForeground(new java.awt.Color(255, 255, 255));
+        button2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         button2.setText("Quitter");
         button2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button2.addActionListener(new java.awt.event.ActionListener() {
@@ -294,7 +297,7 @@ public class SaisieParent extends javax.swing.JPanel {
 
         enregistrer.setBackground(new java.awt.Color(0, 51, 51));
         enregistrer.setForeground(new java.awt.Color(255, 255, 255));
-        enregistrer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Save_21px_1.png"))); // NOI18N
+        enregistrer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
         enregistrer.setText("Enregistrer");
         enregistrer.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         enregistrer.addActionListener(new java.awt.event.ActionListener() {
@@ -397,8 +400,15 @@ public class SaisieParent extends javax.swing.JPanel {
 
     private void enregistrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enregistrerActionPerformed
         pere = new PERE((String) sexeP.getSelectedItem(), nomP.getText(), prenomP.getText(), dateNaisP.getText());
+        System.out.println(pere.getSexe() + " " + pere.getNom());
         try {
             pere.insertAll();
+        } catch (SQLException ex) {
+            Logger.getLogger(SaisieParent.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        mere = new MERE((String) sexeM.getSelectedItem(), nomM.getText(), prenomM.getText(), dateNaisM.getText());
+        try {
+            mere.insertAll();
         } catch (SQLException ex) {
             Logger.getLogger(SaisieParent.class.getName()).log(Level.SEVERE, null, ex);
         }

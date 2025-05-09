@@ -72,7 +72,7 @@ public class Menu extends javax.swing.JPanel {
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/3.png")), "Rechercher", "Par Nom", "Par age", "Par qurtier", "Adresse"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/5.png")), "Saisie", "Parents", "Adresse", "Kkkk"));
         //addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/2.png")), "Modification", "Sur l'enfant", "sur les parents", "Sur la creation du copie"));
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/12.png")), "Imprimer", "Réçu", "Certificat", "Factures"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/print (2).png")), "Imprimer", "Réçu", "Certificat", "Factures"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/11.png")), "Contact", "Tel", "FaceBook", "Mail"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/10.png")), "Aide", "Manuel d'utilisation", "3DEV"));
     }

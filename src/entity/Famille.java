@@ -5,7 +5,7 @@ package entity;
  * Source File	: Famille.java Author : Anniella Project name : Fokontany_full*
  * Created : 30/04/2025 Modified : 30/04/2025 Description	: Definition of the
  * class Famille
-*************************************************************************
+ * ************************************************************************
  */
 public class Famille {
     //Inners Classifiers
@@ -19,13 +19,13 @@ public class Famille {
 
     private Resident Resider[];
 
-    private Quartier Vivre;
+    private String Vivre;
 
     //Operations
     public Famille() {
     }
 
-    public Famille(Integer idFamille, String NomFamille, Recu[] Recu, Resident[] Resider, Quartier Vivre) {
+    public Famille(Integer idFamille, String NomFamille, Recu[] Recu, Resident[] Resider, String Vivre) {
         this.idFamille = idFamille;
         this.NomFamille = NomFamille;
         this.Recu = Recu;
@@ -41,7 +41,7 @@ public class Famille {
         return Resider;
     }
 
-    public Quartier getVivre() {
+    public String getVivre() {
         return Vivre;
     }
 
@@ -70,7 +70,7 @@ public class Famille {
         this.Resider = Resider;
     }
 
-    public void setVivre(Quartier Vivre) {
+    public void setVivre(String Vivre) {
         this.Vivre = Vivre;
     }
 
