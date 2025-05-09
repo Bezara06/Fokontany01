@@ -1,34 +1,33 @@
 
 import Composant.Header;
 import Composant.Menu;
-import Evennement.EventMenuSelected;
-import Evennement.EventShowPopupMenu;
-
 import Composant.MenuItem;
 import Composant.PopupMenu;
+import Evennement.EventMenuSelected;
+import Evennement.EventShowPopupMenu;
 import Fenetre.AccBG;
 import Fenetre.Adresse;
 import Fenetre.Fond;
 import Fenetre.Login;
+import Fenetre.SCertificat;
 import Fenetre.SaisieParent;
-import java.awt.Component;
-import java.awt.event.ActionEvent;
-import net.miginfocom.swing.MigLayout;
-import org.jdesktop.animation.timing.Animator;
-import org.jdesktop.animation.timing.TimingTarget;
-import org.jdesktop.animation.timing.TimingTargetAdapter;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
+import java.awt.Component;
 import java.awt.EventQueue;
-//import java.sql.SQLException;
+import java.awt.event.ActionEvent;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import net.miginfocom.swing.MigLayout;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTarget;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
 
 public class Main extends javax.swing.JFrame {
-    
+
     private MigLayout layout;
     private Menu menu;
     private Header header;
@@ -40,11 +39,11 @@ public class Main extends javax.swing.JFrame {
      */
     private boolean theme = true;
     private SaisieParent sp;
-    
+
     public Main() throws SQLException {
         initComponents();
         init();
-        
+
     }
 
     /*  private void changeMode(boolean dark) {
@@ -69,14 +68,14 @@ public class Main extends javax.swing.JFrame {
         }
     }*/
     private void init() throws SQLException {
-        
+
         layout = new MigLayout("fill", "0[]0[100%, fill]0", "0[fill, top]0");
         bg.setLayout(layout);
         menu = new Menu();
         header = new Header();
         main = new Fond();
         Login login = new Login();
-        
+
         menu.addEvent(new EventMenuSelected() {
             @Override
             public void menuSelected(int menuIndex, int subMenuIndex) {
@@ -99,24 +98,28 @@ public class Main extends javax.swing.JFrame {
                         main.showForm(new AccBG());
                     }
                 }
-                
+
                 if (menuIndex == 2) {
                     if (subMenuIndex == 0) {
-                        
+
                     } else if (subMenuIndex == 1) {
-                        
+                        try {
+                            main.showForm(new SCertificat());
+                        } catch (SQLException ex) {
+                            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+                        }
                     } else if (subMenuIndex == 2) {
-                        
+
                     }
                 }
-                
+
                 if (menuIndex == 3) {
                     if (subMenuIndex == 0) {
-                        
+
                     } else if (subMenuIndex == 1) {
-                        
+
                     } else if (subMenuIndex == 2) {
-                        
+
                     }
                 }
             }
@@ -139,7 +142,7 @@ public class Main extends javax.swing.JFrame {
                 FlatAnimatedLafChange.showSnapshot();
                 FlatMacLightLaf.setup();
                 FlatLaf.updateUI();
-                
+
                 FlatAnimatedLafChange.hideSnapshotWithAnimation();
                 bg.setBackground(new java.awt.Color(255, 255, 255));
             });
@@ -194,13 +197,13 @@ public class Main extends javax.swing.JFrame {
                 layout.setComponentConstraints(menu, "w " + width + "!, spany2");
                 menu.revalidate();
             }
-            
+
             @Override
             public void end() {
                 menu.setShowMenu(!menu.isShowMenu());
                 menu.setEnableMenu(true);
             }
-            
+
         };
         animator = new Animator(500, target);
         animator.setResolution(0);
@@ -226,7 +229,7 @@ public class Main extends javax.swing.JFrame {
             }
         });
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
