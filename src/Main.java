@@ -17,10 +17,12 @@ import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import java.awt.Component;
 import java.awt.EventQueue;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.ImageIcon;
 import net.miginfocom.swing.MigLayout;
 import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTarget;
@@ -43,7 +45,12 @@ public class Main extends javax.swing.JFrame {
     public Main() throws SQLException {
         initComponents();
         init();
+        setIcon();
+    }
 
+    private void setIcon() {
+        Image icon = new ImageIcon(getClass().getResource("/Icon/icons8_Joomla_96px.png")).getImage();
+        this.setIconImage(icon);
     }
 
     /*  private void changeMode(boolean dark) {
@@ -237,6 +244,7 @@ public class Main extends javax.swing.JFrame {
         bg = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("FOKONTANY AMBALAMASASY");
         setBackground(new java.awt.Color(255, 255, 255));
 
         bg.setBackground(new java.awt.Color(255, 255, 255));

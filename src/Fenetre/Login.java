@@ -43,8 +43,8 @@ public class Login extends javax.swing.JPanel {
         jLayeredPane1 = new javax.swing.JLayeredPane();
         jLayeredPane2 = new javax.swing.JLayeredPane();
         jPanel3 = new javax.swing.JPanel();
-        jTextField3 = new javax.swing.JTextField();
-        jPasswordField1 = new javax.swing.JPasswordField();
+        uName = new javax.swing.JTextField();
+        uPass = new javax.swing.JPasswordField();
 
         setOpaque(false);
 
@@ -126,13 +126,13 @@ public class Login extends javax.swing.JPanel {
 
         jPanel3.setOpaque(false);
 
-        jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTextField3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Nom d'utilisateur", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP));
+        uName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        uName.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        uName.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Nom d'utilisateur", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP));
 
-        jPasswordField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPasswordField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jPasswordField1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mot de passe", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP));
+        uPass.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        uPass.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        uPass.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mot de passe", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -141,17 +141,17 @@ public class Login extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPasswordField1)
-                    .addComponent(jTextField3))
+                    .addComponent(uPass)
+                    .addComponent(uName))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(50, 50, 50)
-                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(uName, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(44, 44, 44)
-                .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(uPass, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(10, Short.MAX_VALUE))
         );
 
@@ -218,15 +218,15 @@ public class Login extends javax.swing.JPanel {
 
     private void connecterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_connecterActionPerformed
         // TODO add your handling code here:
-        String entered = new String(jPasswordField1.getPassword());
-        String nom = new String(jTextField3.getText());
+        String entered = new String(uPass.getPassword());
+        String nom = new String(uName.getText());
         if (entered.equals("test") && nom.equalsIgnoreCase("BEZARA")) {
             if (isTrue != null) {
                 isTrue.run();
             }
         } else {
-            JOptionPane.showMessageDialog(jPasswordField1, "<html><i>Nom ou Mot de passe incorrecte</i></html>", "<html><b>Erreur :-)</b></html>", JOptionPane.ERROR_MESSAGE);
-            jPasswordField1.setText("");
+            JOptionPane.showMessageDialog(uPass, "<html><i>Nom ou Mot de passe incorrecte</i></html>", "<html><b>Erreur :-)</b></html>", JOptionPane.ERROR_MESSAGE);
+            uPass.setText("");
         }
     }//GEN-LAST:event_connecterActionPerformed
 
@@ -243,8 +243,8 @@ public class Login extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField uName;
+    private javax.swing.JPasswordField uPass;
     // End of variables declaration//GEN-END:variables
 
 }
