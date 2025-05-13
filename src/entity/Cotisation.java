@@ -1,5 +1,9 @@
 package entity;
 
+import java.sql.SQLException;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 /**
  * ************************************************************************
  * Source File	: Cotisation.java Author : Anniella Project name :
@@ -21,6 +25,12 @@ public class Cotisation {
 
     //Operations
     public Cotisation() {
+    }
+
+    public Cotisation(Integer idCotisation, Integer PrixCotisation, TypeCotisation Composer) {
+        this.idCotisation = idCotisation;
+        this.PrixCotisation = PrixCotisation;
+        this.Composer = Composer;
     }
 
     public Cotisation(Integer idCotisation, Integer PrixCotisation, Recu[] Recu, TypeCotisation Composer) {
@@ -62,6 +72,24 @@ public class Cotisation {
 
     public void setComposer(TypeCotisation Composer) {
         this.Composer = Composer;
+    }
+
+    public void insertAll() {
+        try {
+            final String insert = "INSERT INTO cotisation VALUES(?,?,?) ";
+            java.sql.Connection con = ConnectDb.OpenCon();
+            java.sql.PreparedStatement pre = con.prepareStatement(insert);
+
+            pre.setInt(1, this.getIdCotisation());
+            pre.setInt(2, this.Composer.getIdTypeCotisation());
+            pre.setInt(3, this.getPrixCotisation());
+            pre.executeUpdate();
+
+            con.close();
+//            pre.set
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(new JLabel(""), "Erreur de serveur!");
+        }
     }
 
 } //End Class Cotisation
