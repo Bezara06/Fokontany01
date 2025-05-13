@@ -19,10 +19,10 @@ public class SCotisation extends javax.swing.JPanel {
      */
     public SCotisation() throws SQLException {
         initComponents();
-        addItem();
+        addType();
     }
 
-    private void addItem() throws SQLException {
+    private void addType() throws SQLException {
         java.sql.Connection con = ConnectDb.OpenCon();
         java.sql.Statement stat = con.createStatement();
         java.sql.ResultSet res = stat.executeQuery("select * from typecotisation;");
@@ -59,6 +59,7 @@ public class SCotisation extends javax.swing.JPanel {
         jPanel4 = new javax.swing.JPanel();
         button3 = new Boutton.Button();
         jTextField1 = new javax.swing.JTextField();
+        button4 = new Boutton.Button();
         papierR = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         button1 = new Boutton.Button();
@@ -95,16 +96,16 @@ public class SCotisation extends javax.swing.JPanel {
         jPanel6.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 1, 0, new java.awt.Color(0, 0, 0)));
         jPanel6.setOpaque(false);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setText("Nom  :");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setText("CIN  :");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setText("Type :");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel5.setText("Prix :");
 
         nomC.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -190,6 +191,7 @@ public class SCotisation extends javax.swing.JPanel {
         button3.setForeground(new java.awt.Color(255, 255, 255));
         button3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
         button3.setText("Rechercher");
+        button3.setToolTipText("<html><i>Cliquer pour valider votre recherche</i></html>");
         button3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -199,16 +201,25 @@ public class SCotisation extends javax.swing.JPanel {
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
+        button4.setBackground(new java.awt.Color(0, 51, 51));
+        button4.setForeground(new java.awt.Color(255, 255, 255));
+        button4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/print (2).png"))); // NOI18N
+        button4.setText("Imprimer");
+        button4.setToolTipText("<html><i>Cliquer pour imprimer votre reçu</i></html>");
+        button4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                .addComponent(button4, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(button3, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -216,8 +227,11 @@ public class SCotisation extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(button3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(button3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(button4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         papierR.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
@@ -248,12 +262,14 @@ public class SCotisation extends javax.swing.JPanel {
         button1.setForeground(new java.awt.Color(255, 255, 255));
         button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
         button1.setText("Enregistrer");
+        button1.setToolTipText("<html><i>Cliquer pour enregistrer</i></html>");
         button1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         button2.setBackground(new java.awt.Color(153, 51, 0));
         button2.setForeground(new java.awt.Color(255, 255, 255));
         button2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         button2.setText("Quitter");
+        button2.setToolTipText("<html><i>Quitter l'application</i></html>");
         button2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -293,8 +309,8 @@ public class SCotisation extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())))
+                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -329,6 +345,7 @@ public class SCotisation extends javax.swing.JPanel {
     private Boutton.Button button1;
     private Boutton.Button button2;
     private Boutton.Button button3;
+    private Boutton.Button button4;
     private javax.swing.JTextField cinC;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

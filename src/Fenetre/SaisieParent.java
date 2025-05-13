@@ -8,6 +8,7 @@ import entity.*;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -395,7 +396,11 @@ public class SaisieParent extends javax.swing.JPanel {
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
         // TODO add your handling code here:
-        System.exit(0);
+        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
+                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choix == 0) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_button2ActionPerformed
 
     private void enregistrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enregistrerActionPerformed

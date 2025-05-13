@@ -4,7 +4,12 @@
  */
 package Fenetre;
 
+import entity.CIN;
+import entity.Certificat;
 import entity.ConnectDb;
+import entity.Motif;
+import entity.Resident;
+import entity.TypeCertificat;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.MouseAdapter;
@@ -30,10 +35,68 @@ public class SCertificat extends javax.swing.JPanel {
      */
     private String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\";
     private String fileNname = null;
+    private String fullPath;
+    private String fullName;
     private DefaultTableModel model;
+    private Integer verif = 0;
+
+    private CIN cin;
+    private Resident residents;
+    private Certificat certificat;
+    private Motif mot;
+    private TypeCertificat typCer;
+
+    private static boolean isInt(String str) {
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    private void initTable() {
+        java.sql.Connection con;
+        try {
+            con = ConnectDb.OpenCon();
+            java.sql.Statement stat = con.createStatement();
+            java.sql.ResultSet res = stat.executeQuery("SELECT nom,prenom,numerocin FROM RESIDENT JOIN cin WHERE cin.idresident = resident.idresident");
+            while (res.next()) {
+                model.addRow(new Object[]{
+                    res.getString("nom"),
+                    res.getString("prenom"),
+                    res.getInt("numerocin")
+                });
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Erreur du serveur !", "Erreur :-)", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }
 
     public SCertificat() throws SQLException {
         initComponents();
+
+        model = (DefaultTableModel) tableR.getModel();
+        initTable();
+
+        tableR.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = tableR.getSelectedRow();
+                if (row != -1) {
+                    regName.setText("");
+                    residents = new Resident();
+                    residents.setNom((String) tableR.getValueAt(row, 0));
+                    residents.setPrenom((String) tableR.getValueAt(row, 1));
+                    regName.setText((String) tableR.getValueAt(row, 0) + " " + (String) tableR.getValueAt(row, 1));
+
+                    imprimer.setEnabled(true);
+                }
+//                super.mouseClicked(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+            }
+
+        });
 
         motif.setText("Motif ...");
         motif.setFont(new Font("roboto", Font.ITALIC, 12));
@@ -44,9 +107,11 @@ public class SCertificat extends javax.swing.JPanel {
                 if ("Motif ...".equals(motif.getText().trim())) {
                     motif.setFont(new Font("Segoe", Font.PLAIN, 16));
                     motif.setText("");
+                    apercu.setEnabled(true);
                 } else {
                     motif.setFont(new Font("Segoe", Font.PLAIN, 16));
                     motif.setText(motif.getText().trim());
+                    apercu.setEnabled(true);
                 }
 //                super.mouseEntered(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
             }
@@ -56,9 +121,11 @@ public class SCertificat extends javax.swing.JPanel {
                 if ("Motif ...".equals(motif.getText().trim()) || "".equals(motif.getText().trim())) {
                     motif.setFont(new Font("roboto", Font.ITALIC, 12));
                     motif.setText("Motif ...");
+                    apercu.setEnabled(false);
                 } else {
                     motif.setFont(new Font("Segoe", Font.PLAIN, 16));
                     motif.setText(motif.getText().trim());
+                    apercu.setEnabled(true);
                 }
 //                super.mouseExited(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
             }
@@ -74,9 +141,11 @@ public class SCertificat extends javax.swing.JPanel {
                 if ("Prix ...".equals(montant.getText().trim())) {
                     montant.setFont(new Font("Segoe", Font.PLAIN, 16));
                     montant.setText("");
+                    apercu.setEnabled(true);
                 } else {
                     montant.setFont(new Font("Segoe", Font.PLAIN, 16));
                     montant.setText(montant.getText().trim());
+                    apercu.setEnabled(true);
                 }
 //                super.mouseEntered(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
             }
@@ -86,9 +155,11 @@ public class SCertificat extends javax.swing.JPanel {
                 if ("Prix ...".equals(montant.getText().trim()) || "".equals(montant.getText().trim())) {
                     montant.setFont(new Font("roboto", Font.ITALIC, 12));
                     montant.setText("Prix ...");
+                    apercu.setEnabled(false);
                 } else {
                     montant.setFont(new Font("Segoe", Font.PLAIN, 16));
                     montant.setText(montant.getText().trim());
+                    apercu.setEnabled(true);
                 }
 //                super.mouseExited(e); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
             }
@@ -161,18 +232,21 @@ public class SCertificat extends javax.swing.JPanel {
         );
 
         typeC.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        typeC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Veuillez selectionner" }));
+        typeC.setToolTipText("<html><i>Type de votre certificat</i></html>");
         typeC.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         montant.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        montant.setToolTipText("<html><i>Prix exemple : 1000</i></html>");
         montant.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         motif.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(0, 51, 51)));
 
         regName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        regName.setToolTipText("<html><i>Chercher par nom et prenom <br> ou par numero de CIN</i></html>");
 
         findR.setBackground(new java.awt.Color(0, 51, 51));
         findR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
+        findR.setToolTipText("<html><i>Effectuer une recherche</i></html>");
         findR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 findRActionPerformed(evt);
@@ -182,23 +256,22 @@ public class SCertificat extends javax.swing.JPanel {
         tableR.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tableR.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
+
             },
             new String [] {
-                "Nom", "Prenom"
+                "Nom", "Prenom", "CIN"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.Object.class
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
             }
         });
+        tableR.setToolTipText("<html><i>Liste de pesonnes dans residence</i></html>");
+        tableR.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         tableR.setOpaque(false);
         jScrollPane1.setViewportView(tableR);
 
@@ -232,7 +305,7 @@ public class SCertificat extends javax.swing.JPanel {
                 .addGap(30, 30, 30)
                 .addComponent(montant, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 95, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(findR, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
@@ -266,6 +339,7 @@ public class SCertificat extends javax.swing.JPanel {
         quitter.setForeground(new java.awt.Color(255, 255, 255));
         quitter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         quitter.setText("Quitter");
+        quitter.setToolTipText("<html><i>Quitter l'application</i></html>");
         quitter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         quitter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -277,6 +351,7 @@ public class SCertificat extends javax.swing.JPanel {
         imprimer.setForeground(new java.awt.Color(255, 255, 255));
         imprimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/print (2).png"))); // NOI18N
         imprimer.setText("Imprimer");
+        imprimer.setToolTipText("<html><i>Cliquer pour effetuer une impression apres <br> avoir cliquer le boutton <b>aperçu<b></i></html>");
         imprimer.setEnabled(false);
         imprimer.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         imprimer.addActionListener(new java.awt.event.ActionListener() {
@@ -289,6 +364,8 @@ public class SCertificat extends javax.swing.JPanel {
         apercu.setForeground(new java.awt.Color(255, 255, 255));
         apercu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Compose_20px.png"))); // NOI18N
         apercu.setText("Aperçu");
+        apercu.setToolTipText("<html><i>Cliquer pour perçuer votre certificat</i></html>");
+        apercu.setEnabled(false);
         apercu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         apercu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -313,11 +390,10 @@ public class SCertificat extends javax.swing.JPanel {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(quitter, javax.swing.GroupLayout.DEFAULT_SIZE, 37, Short.MAX_VALUE)
-                    .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(imprimer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(apercu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(imprimer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(apercu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(quitter, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -350,13 +426,25 @@ public class SCertificat extends javax.swing.JPanel {
 
     private void quitterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitterActionPerformed
         // TODO add your handling code here:
-        System.exit(0);
+        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
+                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choix == 0) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_quitterActionPerformed
 
     private void imprimerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_imprimerActionPerformed
         try {
             // TODO add your handling code here:
-            PDFGenerator.openPDF(filePath + fileNname);
+
+            if (verif == 0) {
+                PDFGenerator.openPDF(filePath + fileNname);
+                mot.insertAll();
+                certificat.insertAll();
+                verif = certificat.getIdCertificat();
+            } else {
+                PDFGenerator.openPDF(filePath + fileNname);
+            }
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Fichier n'existe pas!", "Erreur"
                     + "", JOptionPane.INFORMATION_MESSAGE);
@@ -365,81 +453,120 @@ public class SCertificat extends javax.swing.JPanel {
 
     private void apercuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_apercuActionPerformed
         // TODO add your handling code here:
+        Integer idTypeCer = typeC.getSelectedIndex() + 1;
         String types = (String) typeC.getSelectedItem();
         String motifs = motif.getText();
-        Integer prixs = Integer.parseInt(montant.getText());
-
+        Integer prixs;
         fileNname = types + DateTimes.getDateTime() + ".pdf";
+        fullPath = filePath + fileNname;
 
-        try {
-            PDFGenerator.generatePDF(filePath + fileNname, types, motifs, prixs);
-            ImageIcon preview = PDFGenerator.getPreveiwImage(filePath + fileNname);
-            Image form = preview.getImage().getScaledInstance(
-                    papiers.getWidth(), papiers.getHeight(), Image.SCALE_SMOOTH
-            );
-            if (preview != null) {
-                papiers.setIcon(new ImageIcon(form));
+        if (isInt(montant.getText())) {
+            prixs = Integer.parseInt(montant.getText());
+            /**
+             * new instance for Certificat, typecertificat and motif
+             */
+            typCer = new TypeCertificat(idTypeCer);
+            mot = new Motif(Certificat.generateID(), motifs);
+            certificat = new Certificat(Certificat.generateID(), prixs, typCer, mot);
+
+            try {
+                int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment creer fichier nomée <b>" + fileNname
+                        + "</b><br>Dans " + filePath + " ?", "Fermer l'aplication", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                if (choix == 0) {
+                    PDFGenerator.generatePDF(fullPath, types, motifs, prixs, certificat, residents);
+                    ImageIcon preview = PDFGenerator.getPreveiwImage(filePath + fileNname);
+                    Image form = preview.getImage().getScaledInstance(
+                            papiers.getWidth(), papiers.getHeight(), Image.SCALE_SMOOTH
+                    );
+                    if (preview != null) {
+                        papiers.setIcon(new ImageIcon(form));
+                    }
+                }
+
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Erreur lor de le creation de fichier!", "Erreur"
+                        + "", JOptionPane.ERROR_MESSAGE);
             }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Erreur lor de le creation de fichier!", "Erreur"
-                    + "", JOptionPane.ERROR_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "<html>Veuillez entrer chifre sur prix !");
         }
     }//GEN-LAST:event_apercuActionPerformed
 
     private void findRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_findRActionPerformed
         try {
             // TODO add your handling code here:
-            model = (DefaultTableModel) tableR.getModel();
-            Scanner scan = null;
-            String nom_prenom = regName.getText();
-            ArrayList<String> list = new ArrayList<String>();
-            int i = 0;
 
-            list.add(0, null);
-            list.add(1, null);
-            scan = new Scanner(nom_prenom).useDelimiter(" ");
-            while (scan.hasNext()) {
-                list.add(i, scan.next());
-                i++;
-            }
+            final String query = "select  nom,prenom,numerocin from resident join cin where nom regexp ? and prenom regexp ? and cin.idresident = resident.idresident;";
+            final String query1 = "select  nom,prenom,numerocin from resident join cin where nom regexp ? and cin.idresident = resident.idresident;";
+            final String query2 = "select nom,prenom,numerocin from cin join resident where cin.numerocin regexp ? and resident.idresident = cin.idresident";
 
             java.sql.Connection con = ConnectDb.OpenCon();
-            final String query = "SELECT * FROM resident WHERE nom REGEXP ? AND prenom REGEXP ?";
-            final String query1 = "SELECT * FROM resident WHERE nom REGEXP ?";
+            Scanner scan = null;
+            String nom_prenom = regName.getText();
 
-            if (list.get(1) != null) {
-                model.setRowCount(0);
-                java.sql.PreparedStatement pre = con.prepareStatement(query);
+            if (isInt(nom_prenom) == false) {
+                ArrayList<String> list = new ArrayList<String>();
+                int i = 0;
 
-                pre.setString(1, list.get(0));
-                pre.setString(2, list.get(1));
-                java.sql.ResultSet res = pre.executeQuery();
+                list.add(0, null);
+                list.add(1, null);
 
-                while (res.next()) {
-                    model.addRow(new String[]{
-                        res.getString("NOM"),
-                        res.getString("PRENOM")
-                    });
-                    imprimer.setEnabled(true);
+                scan = new Scanner(nom_prenom).useDelimiter(" ");
+                while (scan.hasNext()) {
+                    list.add(i, scan.next());
+                    i++;
                 }
 
-                con.close();
+                if (list.get(1) != null) {
+                    model.setRowCount(0);
+                    java.sql.PreparedStatement pre = con.prepareStatement(query);
+
+                    pre.setString(1, list.get(0));
+                    pre.setString(2, list.get(1));
+                    java.sql.ResultSet res = pre.executeQuery();
+
+                    while (res.next()) {
+                        model.addRow(new Object[]{
+                            res.getString("NOM"),
+                            res.getString("PRENOM"),
+                            res.getInt("NUMEROCIN")
+                        });
+                    }
+
+                    con.close();
+                } else {
+                    model.setRowCount(0);
+                    java.sql.PreparedStatement pre = con.prepareStatement(query1);
+
+                    pre.setString(1, list.get(0));
+                    java.sql.ResultSet res = pre.executeQuery();
+
+                    while (res.next()) {
+                        model.addRow(new Object[]{
+                            res.getString("NOM"),
+                            res.getString("PRENOM"),
+                            res.getInt("NUMEROCIN")
+                        });
+
+                    }
+
+                    con.close();
+                }
             } else {
+                long numCin = Long.parseLong(regName.getText());
                 model.setRowCount(0);
-                java.sql.PreparedStatement pre = con.prepareStatement(query1);
+                java.sql.PreparedStatement pre = con.prepareStatement(query2);
 
-                pre.setString(1, list.get(0));
+                pre.setLong(1, numCin);
                 java.sql.ResultSet res = pre.executeQuery();
 
                 while (res.next()) {
-                    model.addRow(new String[]{
+                    model.addRow(new Object[]{
                         res.getString("NOM"),
-                        res.getString("PRENOM")
+                        res.getString("PRENOM"),
+                        res.getInt("numerocin")
                     });
-                    imprimer.setEnabled(true);
                 }
-
-                con.close();
             }
 
         } catch (SQLException ex) {

@@ -5,11 +5,11 @@ import Composant.MenuItem;
 import Composant.PopupMenu;
 import Evennement.EventMenuSelected;
 import Evennement.EventShowPopupMenu;
-import Fenetre.AccBG;
 import Fenetre.Adresse;
 import Fenetre.Fond;
 import Fenetre.Login;
 import Fenetre.SCertificat;
+import Fenetre.SCotisation;
 import Fenetre.SaisieParent;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
@@ -23,6 +23,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import net.miginfocom.swing.MigLayout;
 import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTarget;
@@ -93,28 +94,32 @@ public class Main extends javax.swing.JFrame {
                         try {
                             main.showForm(new SaisieParent());
                         } catch (SQLException ex) {
-                            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+                            JOptionPane.showMessageDialog(bg, "Erreur de serveur!");
                         }
                     } else if (subMenuIndex == 1) {
                         try {
                             main.showForm(new Adresse());
                         } catch (SQLException ex) {
-                            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+                            JOptionPane.showMessageDialog(bg, "Erreur de serveur!");
                         }
                     } else if (subMenuIndex == 2) {
-                        main.showForm(new AccBG());
+                        try {
+                            main.showForm(new SCotisation());
+                        } catch (SQLException ex) {
+                            JOptionPane.showMessageDialog(bg, "Erreur de serveur!");
+                        }
                     }
                 }
 
                 if (menuIndex == 2) {
                     if (subMenuIndex == 0) {
-
-                    } else if (subMenuIndex == 1) {
                         try {
                             main.showForm(new SCertificat());
                         } catch (SQLException ex) {
-                            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+                            JOptionPane.showMessageDialog(bg, "Erreur de serveur!");
                         }
+                    } else if (subMenuIndex == 1) {
+
                     } else if (subMenuIndex == 2) {
 
                     }

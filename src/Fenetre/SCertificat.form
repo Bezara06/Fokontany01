@@ -87,7 +87,7 @@
                   <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                   <Component id="montant" min="-2" pref="50" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" pref="88" max="32767" attributes="0"/>
+                  <Component id="jScrollPane1" pref="95" max="32767" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                       <Component id="findR" pref="31" max="32767" attributes="0"/>
@@ -147,10 +147,9 @@
               <Font name="Segoe UI" size="14" style="0"/>
             </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="1">
-                <StringItem index="0" value="Veuillez selectionner"/>
-              </StringArray>
+              <StringArray count="0"/>
             </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Type de votre certificat&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.MatteColorBorderInfo">
                 <MatteColorBorder bottom="2" left="0" right="0" top="0">
@@ -168,6 +167,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0"/>
             </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Prix exemple : 1000&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.MatteColorBorderInfo">
                 <MatteColorBorder bottom="2" left="0" right="0" top="0">
@@ -193,6 +193,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0"/>
             </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Chercher par nom et prenom &lt;br&gt; ou par numero de CIN&lt;/i&gt;&lt;/html&gt;"/>
           </Properties>
         </Component>
         <Component class="Boutton.Button" name="findR">
@@ -203,6 +204,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Icon/3.png"/>
             </Property>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Effectuer une recherche&lt;/i&gt;&lt;/html&gt;"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="findRActionPerformed"/>
@@ -221,10 +223,15 @@
                   <Font name="Segoe UI" size="14" style="0"/>
                 </Property>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="2" rowCount="4">
+                  <Table columnCount="3" rowCount="0">
                     <Column editable="true" title="Nom" type="java.lang.String"/>
                     <Column editable="true" title="Prenom" type="java.lang.String"/>
+                    <Column editable="true" title="CIN" type="java.lang.Object"/>
                   </Table>
+                </Property>
+                <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Liste de pesonnes dans residence&lt;/i&gt;&lt;/html&gt;"/>
+                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+                  <Color id="Hand Cursor"/>
                 </Property>
                 <Property name="opaque" type="boolean" value="false"/>
               </Properties>
@@ -291,12 +298,10 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="quitter" alignment="1" pref="37" max="32767" attributes="0"/>
-                      <Group type="103" alignment="1" groupAlignment="3" attributes="0">
-                          <Component id="imprimer" alignment="3" max="32767" attributes="0"/>
-                          <Component id="apercu" alignment="3" max="32767" attributes="0"/>
-                      </Group>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="imprimer" alignment="3" max="32767" attributes="0"/>
+                      <Component id="apercu" alignment="3" max="32767" attributes="0"/>
+                      <Component id="quitter" pref="0" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
@@ -316,6 +321,7 @@
               <Image iconType="3" name="/Icon/exit.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Quitter"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Quitter l&apos;application&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
@@ -336,6 +342,7 @@
               <Image iconType="3" name="/Icon/print (2).png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Imprimer"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour effetuer une impression apres &lt;br&gt; avoir cliquer le boutton &lt;b&gt;aper&#xe7;u&lt;b&gt;&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="enabled" type="boolean" value="false"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
@@ -357,6 +364,8 @@
               <Image iconType="3" name="/Icon/icons8_Compose_20px.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Aper&#xe7;u"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour per&#xe7;uer votre certificat&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="enabled" type="boolean" value="false"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>

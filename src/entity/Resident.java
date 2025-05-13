@@ -1,16 +1,12 @@
 package entity;
 
-
-/** ************************************************************************
- * Source File	:  Resident.java
- * Author                   :  Anniella
- * Project name         :  Fokontany_full* Created                 :  30/04/2025
- * Modified   	:  30/04/2025
- * Description	:  Definition of the class Resident
- ************************************************************************* */
-
-import java.util.*;
-
+/**
+ * ************************************************************************
+ * Source File	: Resident.java Author : Anniella Project name : Fokontany_full*
+ * Created : 30/04/2025 Modified : 30/04/2025 Description	: Definition of the
+ * class Resident
+ * ************************************************************************
+ */
 public class Resident {
     //Inners Classifiers
 
@@ -34,7 +30,6 @@ public class Resident {
     CIN CIN[];
 
     //Operations
-
     public Resident() {
     }
 
@@ -50,9 +45,8 @@ public class Resident {
         this.Asso_1 = Asso_1;
         this.CIN = CIN;
     }
-    
-//    Getters
 
+//    Getters
     public Integer getIdResident() {
         return idResident;
     }
@@ -92,10 +86,8 @@ public class Resident {
     public CIN[] getCIN() {
         return CIN;
     }
-    
-    
-//    Setters
 
+//    Setters
     public void setIdResident(java.lang.Integer idResident) {
         this.idResident = idResident;
     }
@@ -131,6 +123,6 @@ public class Resident {
     public void setAsso_1(AutreResident[] Asso_1) {
         this.Asso_1 = Asso_1;
     }
-    
+
 } //End Class Resident
 

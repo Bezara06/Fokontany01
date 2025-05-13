@@ -1,6 +1,8 @@
 package entity;
 
 import java.sql.*;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 /**
  * ************************************************************************
@@ -88,10 +90,35 @@ public class Certificat {
         this.contenir = contenir;
     }
 
-    public void insertAll() throws SQLException {
-        final String query = "INSERT INTO certificat (IDTYPECERTIFICAT,IDMOTIF,PRIXCERTIFICAT) VALUES(?,?,?);";
-        Connection con = ConnectDb.OpenCon();
-        PreparedStatement pre = con.prepareStatement(query);
+    public void insertAll() {
+        try {
+            final String query = "INSERT INTO certificat (idcertificat,IDTYPECERTIFICAT,IDMOTIF,PRIXCERTIFICAT) VALUES(?,?,?,?);";
+            Connection con = ConnectDb.OpenCon();
+            PreparedStatement pre = con.prepareStatement(query);
+            pre.setInt(1, this.getIdCertificat());
+            pre.setInt(2, this.posseder.getIdTypeCertificat());
+            pre.setInt(3, this.contenir.getIdMotif());
+            pre.setInt(4, this.getPrixCertificat());
+            pre.executeUpdate();
+
+            con.close();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(new JLabel(""), "Erreur de serveur! ou donnée incorrecte");
+        }
     }
+
+    public static Integer generateID() {
+        java.util.Date date = new java.util.Date();
+        Long longs = date.getTime();
+        Integer id = -longs.intValue();
+        return id;
+    }
+
+    /*    public void generateID() {
+        java.util.Date date = new java.util.Date();
+        Long longs = date.getTime();
+        Integer id = -longs.intValue();
+        this.idCertificat = id;
+    }*/
 } //End Class Certificat
 
