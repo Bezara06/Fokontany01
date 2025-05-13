@@ -22,7 +22,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import printer.DateTimes;
-import printer.PDFGenerator;
+import printer.CertificatGenerator;
 
 /**
  *
@@ -220,7 +220,7 @@ public class SCertificat extends javax.swing.JPanel {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -285,7 +285,7 @@ public class SCertificat extends javax.swing.JPanel {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(motif, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(montant, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(typeC, javax.swing.GroupLayout.Alignment.TRAILING, 0, 238, Short.MAX_VALUE)
+                    .addComponent(typeC, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(regName)
@@ -438,12 +438,12 @@ public class SCertificat extends javax.swing.JPanel {
             // TODO add your handling code here:
 
             if (verif == 0) {
-                PDFGenerator.openPDF(filePath + fileNname);
+                CertificatGenerator.openPDF(filePath + fileNname);
                 mot.insertAll();
                 certificat.insertAll();
                 verif = certificat.getIdCertificat();
             } else {
-                PDFGenerator.openPDF(filePath + fileNname);
+                CertificatGenerator.openPDF(filePath + fileNname);
             }
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Fichier n'existe pas!", "Erreur"
@@ -473,8 +473,8 @@ public class SCertificat extends javax.swing.JPanel {
                 int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment creer fichier nomée <b>" + fileNname
                         + "</b><br>Dans " + filePath + " ?", "Fermer l'aplication", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
                 if (choix == 0) {
-                    PDFGenerator.generatePDF(fullPath, types, motifs, prixs, certificat, residents);
-                    ImageIcon preview = PDFGenerator.getPreveiwImage(filePath + fileNname);
+                    CertificatGenerator.generatePDF(fullPath, types, motifs, prixs, certificat, residents);
+                    ImageIcon preview = CertificatGenerator.getPreveiwImage(filePath + fileNname);
                     Image form = preview.getImage().getScaledInstance(
                             papiers.getWidth(), papiers.getHeight(), Image.SCALE_SMOOTH
                     );
