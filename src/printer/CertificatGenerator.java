@@ -39,7 +39,7 @@ public class CertificatGenerator {
                 .setTextAlignment(TextAlignment.LEFT));
 
         doc.add(new Paragraph("Certificat de : " + type + "\nRef : " + certificatRef.getIdCertificat())
-                .setBold().setTextAlignment(TextAlignment.LEFT));
+                .setTextAlignment(TextAlignment.LEFT));
 
         doc.add(new Paragraph("\nMotif : " + motif)
                 .setTextAlignment(TextAlignment.LEFT));
