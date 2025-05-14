@@ -21,6 +21,11 @@ public class TypeCotisation {
     public TypeCotisation() {
     }
 
+    public TypeCotisation(Integer idTypeCotisation, String type) {
+        this.idTypeCotisation = idTypeCotisation;
+        this.type = type;
+    }
+
     public TypeCotisation(Integer idTypeCotisation, String type, Cotisation[] Composer) {
         this.idTypeCotisation = idTypeCotisation;
         this.type = type;

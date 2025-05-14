@@ -21,8 +21,8 @@ import java.util.Scanner;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import printer.DateTimes;
 import printer.CertificatGenerator;
+import printer.DateTimes;
 
 /**
  *
@@ -33,18 +33,18 @@ public class SCertificat extends javax.swing.JPanel {
     /**
      * Creates new form SCertificat
      */
-    private String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\";
+    private final String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Certificat\\";
     private String fileNname = null;
     private String fullPath;
     private String fullName;
     private DefaultTableModel model;
     private Integer verif = 0;
 
-    private CIN cin;
-    private Resident residents;
-    private Certificat certificat;
-    private Motif mot;
-    private TypeCertificat typCer;
+    private CIN cin = null;
+    private Resident residents = null;
+    private Certificat certificat = null;
+    private Motif mot = null;
+    private TypeCertificat typCer = null;
 
     private static boolean isInt(String str) {
         try {
@@ -305,7 +305,7 @@ public class SCertificat extends javax.swing.JPanel {
                 .addGap(30, 30, 30)
                 .addComponent(montant, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 95, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 128, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(findR, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
@@ -362,8 +362,8 @@ public class SCertificat extends javax.swing.JPanel {
 
         apercu.setBackground(new java.awt.Color(51, 51, 0));
         apercu.setForeground(new java.awt.Color(255, 255, 255));
-        apercu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Compose_20px.png"))); // NOI18N
-        apercu.setText("Aperçu");
+        apercu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
+        apercu.setText("Enregistrer");
         apercu.setToolTipText("<html><i>Cliquer pour perçuer votre certificat</i></html>");
         apercu.setEnabled(false);
         apercu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -437,11 +437,21 @@ public class SCertificat extends javax.swing.JPanel {
         try {
             // TODO add your handling code here:
 
-            if (verif == 0) {
+            if ((verif == 0) && (mot != null) && (certificat != null)) {
+                /**
+                 * Generate certificat
+                 */
                 CertificatGenerator.openPDF(filePath + fileNname);
                 mot.insertAll();
                 certificat.insertAll();
+
                 verif = certificat.getIdCertificat();
+                /**
+                 * Delete objectsmot = null; certificat = null;
+                 */
+                mot = null;
+                certificat = null;
+
             } else {
                 CertificatGenerator.openPDF(filePath + fileNname);
             }
@@ -457,6 +467,9 @@ public class SCertificat extends javax.swing.JPanel {
         String types = (String) typeC.getSelectedItem();
         String motifs = motif.getText();
         Integer prixs;
+        /**
+         * file name
+         */
         fileNname = types + DateTimes.getDateTime() + ".pdf";
         fullPath = filePath + fileNname;
 

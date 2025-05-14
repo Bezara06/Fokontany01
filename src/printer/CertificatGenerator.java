@@ -65,7 +65,7 @@ public class CertificatGenerator {
                 Desktop.getDesktop().open(pdfFile);
             } else {
                 JOptionPane.showMessageDialog(new JLabel(""), "<html>Veillez completer correctement tout les champs <br> -> "
-                        + "Cliquer sur <b>Aperçu</b> et puis cliquer imprimer.<html>");
+                        + "Cliquer sur <b>Enregistrer</b> et puis cliquer imprimer.<html>");
             }
         } else {
             JOptionPane.showMessageDialog(new JLabel(""), "Erreur lors de lecture du fichier");

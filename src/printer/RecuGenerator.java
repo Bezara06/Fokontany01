@@ -9,8 +9,9 @@ import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.property.TextAlignment;
-import entity.Certificat;
-import entity.Resident;
+import entity.Cotisation;
+import entity.Famille;
+import entity.Recu;
 import java.awt.Desktop;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -27,7 +28,7 @@ import org.apache.pdfbox.rendering.PDFRenderer;
  */
 public class RecuGenerator {
 
-    public void generatePDF(String filePath, String type, String motif, Integer prix, Certificat certificatRef, Resident resident) throws IOException {
+    public static void generatePDF(String filePath, Recu recus, Cotisation cotisation, Famille familles) throws IOException {
         PdfWriter writer = new PdfWriter(filePath);
         PdfDocument pdf = new PdfDocument(writer);
         Document doc = new Document(pdf);
@@ -35,19 +36,19 @@ public class RecuGenerator {
         doc.add(new Paragraph("DISTRICT TOAMASINA\nFOKONTANY AMABALAMANASY")
                 .setBold().setTextAlignment(TextAlignment.CENTER).setFontSize(18));
 
-        doc.add(new Paragraph("A partient de : " + resident.getNom() + " " + resident.getPrenom())
+        doc.add(new Paragraph("Réçu ref : " + recus.getIdRecu())
+                .setTextAlignment(TextAlignment.CENTER));
+
+        doc.add(new Paragraph("A partient de : " + familles.getNomFamille() + " habite à " + familles.getVivre())
                 .setTextAlignment(TextAlignment.LEFT));
 
-        doc.add(new Paragraph("Certificat de : " + type + "\nRef : " + certificatRef.getIdCertificat())
-                .setBold().setTextAlignment(TextAlignment.LEFT));
-
-        doc.add(new Paragraph("\nMotif : " + motif)
+        doc.add(new Paragraph("Motif cotisation de : " + cotisation.getComposer().getType() + "\nRef : " + cotisation.getIdCotisation())
                 .setTextAlignment(TextAlignment.LEFT));
 
-        doc.add(new Paragraph("\nPrix : " + prix + ",00Ar")
+        doc.add(new Paragraph("\nPrix : " + cotisation.getPrixCotisation() + ",00Ar")
                 .setTextAlignment(TextAlignment.LEFT));
 
-        doc.add(new Paragraph("\nToamasina le  : " + DateTimes.getDateTime())
+        doc.add(new Paragraph("\nToamasina le  : " + recus.getDateRecu())
                 .setTextAlignment(TextAlignment.CENTER));
 
         doc.add(new Paragraph("\nSignature :")
@@ -64,8 +65,7 @@ public class RecuGenerator {
             if (isExists == true) {
                 Desktop.getDesktop().open(pdfFile);
             } else {
-                JOptionPane.showMessageDialog(new JLabel(""), "<html>Veillez completer correctement tout les champs <br> -> "
-                        + "Cliquer sur <b>Aperçu</b> et puis cliquer imprimer.<html>");
+                JOptionPane.showMessageDialog(new JLabel(""), "<html>Veillez cliquer sur <b>Enregistrer</b> <br>et puis cliquer imprimer.<html>");
             }
         } else {
             JOptionPane.showMessageDialog(new JLabel(""), "Erreur lors de lecture du fichier");

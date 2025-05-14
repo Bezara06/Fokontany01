@@ -6,11 +6,19 @@ package Fenetre;
 
 import entity.ConnectDb;
 import entity.Cotisation;
+import entity.Famille;
 import entity.Recu;
+import entity.TypeCotisation;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import printer.DateTimes;
+import printer.IDGenerator;
+import printer.RecuGenerator;
 
 /**
  *
@@ -21,6 +29,11 @@ public class SCotisation extends javax.swing.JPanel {
     /**
      * Creates new form SCotisation
      */
+    private final String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Recu\\";
+    private String fileName = null;
+    private String fullPath = null;
+    private Integer verif = null;
+
     private DefaultTableModel model;
     private Integer idTypeCoti;
     private Integer idCoti;
@@ -28,14 +41,28 @@ public class SCotisation extends javax.swing.JPanel {
     private String typeCoti;
     private Date dateRecu;
 
-    private Cotisation coti;
-    private Recu recu;
+    private Cotisation coti = null;
+    private Recu recu = null;
+    private TypeCotisation typeCotisation = null;
+    private Famille famille = null;
 
     public SCotisation() throws SQLException {
         initComponents();
         model = (DefaultTableModel) table.getModel();
         addType();
         initTable();
+
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = table.getSelectedRow();
+                if (row != -1) {
+                    famille = new Famille((Integer) table.getValueAt(row, 0), (String) table.getValueAt(row, 1), (String) table.getValueAt(row, 2));
+                    save.setEnabled(true);
+                }
+            }
+
+        });
     }
 
     private static boolean isInt(String str) {
@@ -68,7 +95,9 @@ public class SCotisation extends javax.swing.JPanel {
             java.sql.ResultSet res = stat.executeQuery(select);
 
             while (res.next()) {
+
                 model.addRow(new Object[]{
+                    res.getInt("IDFAMILLE"),
                     res.getString("NOMFAMILLE"),
                     res.getString("NOMQUARTIER")
                 });
@@ -100,7 +129,7 @@ public class SCotisation extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         find = new Boutton.Button();
-        jTextField1 = new javax.swing.JTextField();
+        regFind = new javax.swing.JTextField();
         print = new Boutton.Button();
         papierR = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
@@ -151,13 +180,10 @@ public class SCotisation extends javax.swing.JPanel {
         table.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Nom famille", "Quartier", "Title 3", "Title 4"
+                "ID famille", "Nom famille", "Quartier"
             }
         ));
         table.setOpaque(false);
@@ -234,7 +260,7 @@ public class SCotisation extends javax.swing.JPanel {
             }
         });
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        regFind.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         print.setBackground(new java.awt.Color(0, 51, 51));
         print.setForeground(new java.awt.Color(255, 255, 255));
@@ -243,6 +269,11 @@ public class SCotisation extends javax.swing.JPanel {
         print.setToolTipText("<html><i>Cliquer pour imprimer votre reçu</i></html>");
         print.setEnabled(false);
         print.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        print.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                printActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -252,7 +283,7 @@ public class SCotisation extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(print, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
+                .addComponent(regFind, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(find, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -262,7 +293,7 @@ public class SCotisation extends javax.swing.JPanel {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(regFind, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(find, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -385,10 +416,55 @@ public class SCotisation extends javax.swing.JPanel {
 
         if (isInt(prixC.getText())) {
             prixCoti = Integer.parseInt(prixC.getText());
+            idCoti = IDGenerator.getID();
+
+            if (famille == null) {
+                JOptionPane.showMessageDialog(this, "<html>Veuillez selectioner votre <br>nom de <b>famille</b> dans le tableau</html>");
+            } else {
+                try {
+                    /**
+                     * New instance for typecotysation and cotisation
+                     */
+                    typeCotisation = new TypeCotisation(idTypeCoti, typeCoti);
+                    coti = new Cotisation(idCoti, prixCoti, typeCotisation);
+                    recu = new Recu(IDGenerator.getID(), DateTimes.getDateTime(), coti, famille);
+                    coti.insertAll();
+                    JOptionPane.showMessageDialog(this, "<html><i>Enregistrement effectué avec succè <br>maintenant vous pouvez imprimer votre réçu</i>");
+                    print.setEnabled(true);
+
+                    fileName = coti.getComposer().getType() + recu.getDateRecu() + ".pdf";
+                    fullPath = filePath + fileName;
+                    //Generate pdf file 
+                    RecuGenerator.generatePDF(fullPath, recu, coti, famille);
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(this, "<html>Erreur lors de la creation réçu!</html>");
+                }
+            }
+
         } else {
             JOptionPane.showMessageDialog(this, "<html>Veuillez entre un chiffre<br>au champ de prix!</html>");
         }
     }//GEN-LAST:event_saveActionPerformed
+
+    private void printActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printActionPerformed
+        // TODO add your handling code here:
+        if (verif == null) {
+            try {
+                RecuGenerator.openPDF(fullPath);
+                recu.insertAll();
+                verif = recu.getIdRecu();
+                recu = null;
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "<html>Erreur de lecture de fichier!</html>");
+            }
+        } else {
+            try {
+                RecuGenerator.openPDF(fullPath);
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "<html>Erreur de lecture de fichier!</html>");
+            }
+        }
+    }//GEN-LAST:event_printActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private Boutton.Button exit;
@@ -403,10 +479,10 @@ public class SCotisation extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel papierR;
     private Boutton.Button print;
     private javax.swing.JTextField prixC;
+    private javax.swing.JTextField regFind;
     private Boutton.Button save;
     private javax.swing.JTable table;
     private javax.swing.JComboBox<String> typeC;

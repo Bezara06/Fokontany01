@@ -1,5 +1,9 @@
 package entity;
 
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  * ************************************************************************
  * Source File	: Recu.java Author : Anniella Project name : Fokontany_full*
@@ -15,8 +19,24 @@ public class Recu {
     private java.lang.String DateRecu;
 
     //Attributes Association
+    private Cotisation idCotisation;
+    private Famille idFamille;
+
     //Operations
     public Recu() {
+    }
+
+    public Recu(String DateRecu, Cotisation idCotisation, Famille idFamille) {
+        this.DateRecu = DateRecu;
+        this.idCotisation = idCotisation;
+        this.idFamille = idFamille;
+    }
+
+    public Recu(Integer idRecu, String DateRecu, Cotisation idCotisation, Famille idFamille) {
+        this.idRecu = idRecu;
+        this.DateRecu = DateRecu;
+        this.idCotisation = idCotisation;
+        this.idFamille = idFamille;
     }
 
     public Recu(Integer idRecu, String DateRecu) {
@@ -40,6 +60,21 @@ public class Recu {
 
     public void setDateRecu(java.lang.String DateRecu) {
         this.DateRecu = DateRecu;
+    }
+
+    public void insertAll() {
+        try {
+            final String insert = "INSERT INTO RECU(IDFAMILLE,IDCOTISATION,DATERECU) VALUES(?,?,?)";
+            java.sql.Connection con = ConnectDb.OpenCon();
+            java.sql.PreparedStatement pre = con.prepareStatement(insert);
+
+            pre.setInt(1, this.idFamille.getIdFamille());
+            pre.setInt(2, this.idCotisation.getIdCotisation());
+            pre.setString(3, this.getDateRecu());
+            pre.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(Recu.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
 } //End Class Recu

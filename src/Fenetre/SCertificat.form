@@ -87,7 +87,7 @@
                   <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                   <Component id="montant" min="-2" pref="50" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" pref="95" max="32767" attributes="0"/>
+                  <Component id="jScrollPane1" pref="128" max="32767" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                       <Component id="findR" pref="31" max="32767" attributes="0"/>
@@ -361,9 +361,9 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/Icon/icons8_Compose_20px.png"/>
+              <Image iconType="3" name="/Icon/icons8_save_16px.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Aper&#xe7;u"/>
+            <Property name="text" type="java.lang.String" value="Enregistrer"/>
             <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour per&#xe7;uer votre certificat&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="enabled" type="boolean" value="false"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">

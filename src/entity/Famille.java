@@ -25,6 +25,21 @@ public class Famille {
     public Famille() {
     }
 
+    public Famille(Integer idFamille) {
+        this.idFamille = idFamille;
+    }
+
+    public Famille(Integer idFamille, String NomFamille) {
+        this.idFamille = idFamille;
+        this.NomFamille = NomFamille;
+    }
+
+    public Famille(Integer idFamille, String NomFamille, String Vivre) {
+        this.idFamille = idFamille;
+        this.NomFamille = NomFamille;
+        this.Vivre = Vivre;
+    }
+
     public Famille(Integer idFamille, String NomFamille, Recu[] Recu, Resident[] Resider, String Vivre) {
         this.idFamille = idFamille;
         this.NomFamille = NomFamille;
