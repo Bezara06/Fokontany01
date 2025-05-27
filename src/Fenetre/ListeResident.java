@@ -25,7 +25,7 @@ public class ListeResident extends javax.swing.JPanel {
     public ListeResident() {
         initComponents();
         model = (DefaultTableModel) table1.getModel();
-//        afficherPar(0);
+        afficherPar(0);
         listeTri.addItemListener(new ItemListener() {
             @Override
             public void itemStateChanged(ItemEvent e) {
@@ -109,6 +109,7 @@ public class ListeResident extends javax.swing.JPanel {
             }
         ));
         table1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        table1.setSelectionBackground(new java.awt.Color(88, 56, 55));
         jScrollPane1.setViewportView(table1);
 
         jPanel1.setBackground(new java.awt.Color(88, 56, 55));
@@ -121,8 +122,10 @@ public class ListeResident extends javax.swing.JPanel {
         listeFind.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         listeButton.setBackground(new java.awt.Color(0, 51, 51));
+        listeButton.setForeground(new java.awt.Color(255, 255, 255));
         listeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
-        listeButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        listeButton.setText("Rechercher");
+        listeButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         listeTri.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listeTri.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nom", "Prenom", "Date", "Nom de famille", "Fonction", " " }));
@@ -137,10 +140,10 @@ public class ListeResident extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(listeTri, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(listeFind, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
+                .addComponent(listeFind, javax.swing.GroupLayout.DEFAULT_SIZE, 193, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(listeButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(43, 43, 43))
+                .addComponent(listeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
