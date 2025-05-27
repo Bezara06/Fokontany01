@@ -25,6 +25,13 @@ public class Adresse {
     public Adresse() {
     }
 
+    /**
+     *
+     * @param Lot
+     * @param Plle
+     * @param Carreau
+     * @param Habiter
+     */
     public Adresse(String Lot, String Plle, String Carreau, String Habiter) {
         this.Lot = Lot;
         this.Plle = Plle;
@@ -33,6 +40,10 @@ public class Adresse {
     }
 
 //    Getters
+    /**
+     *
+     * @return
+     */
     public java.lang.String getLot() {
         return Lot;
     }
@@ -41,10 +52,18 @@ public class Adresse {
         return Plle;
     }
 
+    /**
+     *
+     * @return
+     */
     public java.lang.String getCarreau() {
         return Carreau;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getHabiter() {
         return Habiter;
     }
@@ -66,6 +85,10 @@ public class Adresse {
         this.Habiter = Habiter;
     }
 
+    /**
+     *
+     * @throws SQLException
+     */
     public void insertAll() throws SQLException {
         java.sql.Connection con = connexion.OpenCon();
         String query = "INSERT INTO ADRESSE(LOT, QUARTIER, PLLE, CARREAU) VALUES(?,?,?,?)";

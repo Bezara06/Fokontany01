@@ -4,10 +4,13 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
 import entity.*;
+import java.awt.event.KeyEvent;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -25,6 +28,8 @@ public class SaisieParent extends javax.swing.JPanel {
 
     public SaisieParent() throws SQLException {
         initComponents();
+        ShortCut.setShortCut(this, enregistrer, KeyEvent.VK_S, 128);
+        ShortCut.setShortCut(this, button2, KeyEvent.VK_Q, 128);
     }
 
     /**
@@ -105,7 +110,7 @@ public class SaisieParent extends javax.swing.JPanel {
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addContainerGap(54, Short.MAX_VALUE))
         );
 
         jPanel4.setOpaque(false);
@@ -298,7 +303,7 @@ public class SaisieParent extends javax.swing.JPanel {
 
         enregistrer.setBackground(new java.awt.Color(0, 51, 51));
         enregistrer.setForeground(new java.awt.Color(255, 255, 255));
-        enregistrer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
+        enregistrer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_20px_2.png"))); // NOI18N
         enregistrer.setText("Enregistrer");
         enregistrer.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         enregistrer.addActionListener(new java.awt.event.ActionListener() {
@@ -323,7 +328,7 @@ public class SaisieParent extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(button2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(button2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(enregistrer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
@@ -333,11 +338,13 @@ public class SaisieParent extends javax.swing.JPanel {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_athlete_male_24px.png"))); // NOI18N
         jLabel9.setText("Informations pere");
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_person_female_24px.png"))); // NOI18N
         jLabel10.setText("Informations mère");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -396,8 +403,7 @@ public class SaisieParent extends javax.swing.JPanel {
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
         // TODO add your handling code here:
-        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
-                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
         if (choix == 0) {
             System.exit(0);
         }

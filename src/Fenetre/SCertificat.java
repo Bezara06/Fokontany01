@@ -4,6 +4,7 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
 import entity.CIN;
 import entity.Certificat;
 import entity.ConnectDb;
@@ -12,6 +13,7 @@ import entity.Resident;
 import entity.TypeCertificat;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
@@ -33,7 +35,16 @@ public class SCertificat extends javax.swing.JPanel {
     /**
      * Creates new form SCertificat
      */
-    private final String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Certificat\\";
+    private static String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Certificat\\";
+
+    public static String getFilePath() {
+        return filePath;
+    }
+
+    public static void setFilePath(String filePath) {
+        SCertificat.filePath = filePath;
+    }
+
     private String fileNname = null;
     private String fullPath;
     private String fullName;
@@ -76,6 +87,12 @@ public class SCertificat extends javax.swing.JPanel {
 
     public SCertificat() throws SQLException {
         initComponents();
+        System.out.println(filePath);
+
+        ShortCut.setShortCut(this, findR, KeyEvent.VK_F, 128);
+        ShortCut.setShortCut(this, imprimer, KeyEvent.VK_P, 128);
+        ShortCut.setShortCut(this, apercu, KeyEvent.VK_S, 128);
+        ShortCut.setShortCut(this, quitter, KeyEvent.VK_Q, 128);
 
         model = (DefaultTableModel) tableR.getModel();
         initTable();
@@ -212,6 +229,7 @@ public class SCertificat extends javax.swing.JPanel {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_list_view_20px.png"))); // NOI18N
         jLabel1.setText("CERTIFICAT");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -246,7 +264,7 @@ public class SCertificat extends javax.swing.JPanel {
 
         findR.setBackground(new java.awt.Color(0, 51, 51));
         findR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
-        findR.setToolTipText("<html><i>Effectuer une recherche</i></html>");
+        findR.setToolTipText("<html><i>Effectuer une recherche <br>ou Ctrl + F</i></html>");
         findR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 findRActionPerformed(evt);
@@ -339,7 +357,7 @@ public class SCertificat extends javax.swing.JPanel {
         quitter.setForeground(new java.awt.Color(255, 255, 255));
         quitter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         quitter.setText("Quitter");
-        quitter.setToolTipText("<html><i>Quitter l'application</i></html>");
+        quitter.setToolTipText("<html><i>Quitter l'application<br>ou Ctrl + Q</i></html>");
         quitter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         quitter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -349,9 +367,10 @@ public class SCertificat extends javax.swing.JPanel {
 
         imprimer.setBackground(new java.awt.Color(0, 51, 51));
         imprimer.setForeground(new java.awt.Color(255, 255, 255));
-        imprimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/print (2).png"))); // NOI18N
+        imprimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_print_20px.png"))); // NOI18N
         imprimer.setText("Imprimer");
-        imprimer.setToolTipText("<html><i>Cliquer pour effetuer une impression apres <br> avoir cliquer le boutton <b>aperçu<b></i></html>");
+        imprimer.setToolTipText("<html><i>Cliquer pour effetuer une impression apres <br> avoir cliquer le boutton <b>aperçu<b><br>ouRacourchi  Ctrl + P</i></html>");
+        imprimer.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_printer_error_20px.png"))); // NOI18N
         imprimer.setEnabled(false);
         imprimer.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         imprimer.addActionListener(new java.awt.event.ActionListener() {
@@ -362,9 +381,10 @@ public class SCertificat extends javax.swing.JPanel {
 
         apercu.setBackground(new java.awt.Color(51, 51, 0));
         apercu.setForeground(new java.awt.Color(255, 255, 255));
-        apercu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
+        apercu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_20px_2.png"))); // NOI18N
         apercu.setText("Enregistrer");
-        apercu.setToolTipText("<html><i>Cliquer pour perçuer votre certificat</i></html>");
+        apercu.setToolTipText("<html><i>Cliquer pour perçuer votre certificat<br>ou Ctrl + S</i></html>");
+        apercu.setDisabledIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_close_20px.png"))); // NOI18N
         apercu.setEnabled(false);
         apercu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         apercu.addActionListener(new java.awt.event.ActionListener() {
@@ -426,8 +446,7 @@ public class SCertificat extends javax.swing.JPanel {
 
     private void quitterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitterActionPerformed
         // TODO add your handling code here:
-        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
-                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
         if (choix == 0) {
             System.exit(0);
         }
@@ -441,7 +460,7 @@ public class SCertificat extends javax.swing.JPanel {
                 /**
                  * Generate certificat
                  */
-                CertificatGenerator.openPDF(filePath + fileNname);
+                CertificatGenerator.openPDF(this.getFilePath() + fileNname);
                 mot.insertAll();
                 certificat.insertAll();
 
@@ -453,7 +472,7 @@ public class SCertificat extends javax.swing.JPanel {
                 certificat = null;
 
             } else {
-                CertificatGenerator.openPDF(filePath + fileNname);
+                CertificatGenerator.openPDF(this.getFilePath() + fileNname);
             }
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Fichier n'existe pas!", "Erreur"
@@ -470,38 +489,43 @@ public class SCertificat extends javax.swing.JPanel {
         /**
          * file name
          */
-        fileNname = types + DateTimes.getDateTime() + ".pdf";
-        fullPath = filePath + fileNname;
+        if (residents != null) {
+            fileNname = types + DateTimes.getDateTime() + ".pdf";
+            fullPath = this.getFilePath() + fileNname;
 
-        if (isInt(montant.getText())) {
-            prixs = Integer.parseInt(montant.getText());
-            /**
-             * new instance for Certificat, typecertificat and motif
-             */
-            typCer = new TypeCertificat(idTypeCer);
-            mot = new Motif(Certificat.generateID(), motifs);
-            certificat = new Certificat(Certificat.generateID(), prixs, typCer, mot);
+            if (isInt(montant.getText())) {
+                prixs = Integer.parseInt(montant.getText());
+                /**
+                 * new instance for Certificat, typecertificat and motif
+                 */
+                typCer = new TypeCertificat(idTypeCer);
+                mot = new Motif(Certificat.generateID(), motifs);
+                certificat = new Certificat(Certificat.generateID(), prixs, typCer, mot);
 
-            try {
-                int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment creer fichier nomée <b>" + fileNname
-                        + "</b><br>Dans " + filePath + " ?", "Fermer l'aplication", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-                if (choix == 0) {
-                    CertificatGenerator.generatePDF(fullPath, types, motifs, prixs, certificat, residents);
-                    ImageIcon preview = CertificatGenerator.getPreveiwImage(filePath + fileNname);
-                    Image form = preview.getImage().getScaledInstance(
-                            papiers.getWidth(), papiers.getHeight(), Image.SCALE_SMOOTH
-                    );
-                    if (preview != null) {
-                        papiers.setIcon(new ImageIcon(form));
+                try {
+                    int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment creer fichier nomée <b>" + fileNname
+                            + "</b><br>Dans " + this.getFilePath() + " ?<i></html>", "<html><b>Confirmation</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new Object[]{"Oui", "Non"}, "Non");
+
+                    if (choix == 0) {
+                        CertificatGenerator.generatePDF(fullPath, types, motifs, prixs, certificat, residents);
+                        ImageIcon preview = CertificatGenerator.getPreveiwImage(this.getFilePath() + fileNname);
+                        Image form = preview.getImage().getScaledInstance(
+                                papiers.getWidth(), papiers.getHeight(), Image.SCALE_SMOOTH
+                        );
+                        if (preview != null) {
+                            papiers.setIcon(new ImageIcon(form));
+                        }
                     }
-                }
 
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Erreur lor de le creation de fichier!", "Erreur"
-                        + "", JOptionPane.ERROR_MESSAGE);
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(this, "Erreur lor de le creation de fichier!", "Erreur"
+                            + "", JOptionPane.ERROR_MESSAGE);
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "<html>Veuillez entrer chifre sur prix !");
             }
         } else {
-            JOptionPane.showMessageDialog(this, "<html>Veuillez entrer chifre sur prix !");
+            JOptionPane.showMessageDialog(this, "<html>Veuillez selectionner une liste <br>de personne dans le tableau!");
         }
     }//GEN-LAST:event_apercuActionPerformed
 

@@ -27,12 +27,25 @@ public class Cotisation {
     public Cotisation() {
     }
 
+    /**
+     *
+     * @param idCotisation
+     * @param PrixCotisation
+     * @param Composer
+     */
     public Cotisation(Integer idCotisation, Integer PrixCotisation, TypeCotisation Composer) {
         this.idCotisation = idCotisation;
         this.PrixCotisation = PrixCotisation;
         this.Composer = Composer;
     }
 
+    /**
+     *
+     * @param idCotisation
+     * @param PrixCotisation
+     * @param Recu
+     * @param Composer
+     */
     public Cotisation(Integer idCotisation, Integer PrixCotisation, Recu[] Recu, TypeCotisation Composer) {
         this.idCotisation = idCotisation;
         this.PrixCotisation = PrixCotisation;
@@ -41,6 +54,10 @@ public class Cotisation {
     }
 
 //    Getters
+    /**
+     *
+     * @return
+     */
     public java.lang.Integer getIdCotisation() {
         return idCotisation;
     }
@@ -58,22 +75,41 @@ public class Cotisation {
     }
 
 //    Setters
+    /**
+     *
+     * @param idCotisation
+     */
     public void setIdCotisation(java.lang.Integer idCotisation) {
         this.idCotisation = idCotisation;
     }
 
+    /**
+     *
+     * @param PrixCotisation
+     */
     public void setPrixCotisation(java.lang.Integer PrixCotisation) {
         this.PrixCotisation = PrixCotisation;
     }
 
+    /**
+     *
+     * @param Recu
+     */
     public void setRecu(Recu[] Recu) {
         this.Recu = Recu;
     }
 
+    /**
+     *
+     * @param Composer
+     */
     public void setComposer(TypeCotisation Composer) {
         this.Composer = Composer;
     }
 
+    /**
+     * Inserer tous les elements de Cotisation dans DB
+     */
     public void insertAll() {
         try {
             final String insert = "INSERT INTO cotisation VALUES(?,?,?) ";

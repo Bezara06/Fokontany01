@@ -39,6 +39,7 @@ public class Racourchi extends javax.swing.JPanel {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_keyboard_30px.png"))); // NOI18N
         jLabel2.setText("Liste des racourchirs");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -67,6 +68,7 @@ public class Racourchi extends javax.swing.JPanel {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_ctrl_30px.png"))); // NOI18N
         jLabel3.setText("<html><p>Utiliser ces racourchirs pour faciliter vote travail avec cet logiciel de fokontany</p></html>");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

@@ -52,7 +52,6 @@ public class Menu extends javax.swing.JPanel {
         sp.setVerticalScrollBar(new ScrollBarCustom());
         layout = new MigLayout("wrap, fillx, insets 0", "[fill]", "[]0[]");
         panel.setLayout(layout);
-
     }
 
     public void addchangeLightthemeEvent(ActionListener event) {
@@ -68,14 +67,17 @@ public class Menu extends javax.swing.JPanel {
     }
 
 //ajout menu item,icon ,sous menu
+    /**
+     * Initialiser menu
+     */
     public void initMenuItem() {
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/3.png")), "Rechercher", "<html><i>Par Nom</i></html>", "<html><i>Par age</i></html>", "<html><i>Par qurtier</i></html>", "<html><i>Adresse</i></html>"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_list_view_20px.png")), "Listes", "<html><i>Residents</i></html>", "<html><i>Cotisation</i></html>", "<html><i>Certificat</i></html>", "<html><i>Adresse</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/5.png")), "Nouveau", "<html><i>Parents</i></html>", "<html><i>Adresse</i></html>", "<html><i>Cotisation</i></html>"));
-        //addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/2.png")), "Modification", "Sur l'enfant", "sur les parents", "Sur la creation du copie"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_print_20px.png")), "Imprimer", "<html><i>Certificat</i></html>", "<html><i>Factures</i></html>"));
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_settings_20px_2.png")), "Paramètre", "<html><i>Emplacement de fichier</i></html>", "<html><i>Changer le mot de passe</i></html>"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_settings_20px_2.png")), "Paramètre", "<html><i>Emplacement certificat</i></html>", "<html><i>Emplacement réçu</i></html>", "<html><i>Compte</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/11.png")), "Contact", "<html><i>Tel: +261 34 66 435 87</i></html>", "<html><i>FaceBook: 3DEV</i></html>", "<html><i>Mail : anicebezara@gmail.com</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/10.png")), "Aide", "<html><i>Manuel d'utilisation</i></html>", "<html><i>Racourchi</i></html>"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_escape_20px.png")), "Sortir", "<html><i>Verrouiller</i></html>"));
     }
 
     private void addMenu(ModelMenu menu) {
@@ -150,9 +152,9 @@ public class Menu extends javax.swing.JPanel {
 
         jPanel1.setOpaque(false);
 
-        HideMenu.setBackground(new java.awt.Color(0, 129, 117));
+        HideMenu.setBackground(new java.awt.Color(88, 56, 5));
         HideMenu.setForeground(new java.awt.Color(255, 255, 255));
-        HideMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Menu_23px.png"))); // NOI18N
+        HideMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_home_30px.png"))); // NOI18N
         HideMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HideMenuActionPerformed(evt);
@@ -240,7 +242,7 @@ public class Menu extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(sp, javax.swing.GroupLayout.DEFAULT_SIZE, 408, Short.MAX_VALUE)
+                .addComponent(sp, javax.swing.GroupLayout.DEFAULT_SIZE, 401, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );

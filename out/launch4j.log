@@ -1,0 +1,389 @@
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Info:		Classpath not defined.
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe" Main
+Args length:	71/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Info:		Classpath not defined.
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe" Main
+Args length:	71/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	No
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Info:		Classpath not defined.
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe" Main
+Args length:	71/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	Yes
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Check javac:	C:\Program Files\Java\jdk-18\bin\javac.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Info:		Classpath not defined.
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe" Main
+Args length:	71/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	Yes
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Check javac:	C:\Program Files\Java\jdk-18\bin\javac.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\flatlaf-3.5.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\flatlaf-extras-3.4.1.jar
+Add classpath:	lib\swing-toast-notifications-1.0.2.jar
+Add classpath:	lib\flatlaf-3.4.1.jar
+Add classpath:	lib\jsvg-1.4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\Buttons.jar
+Add classpath:	lib\iText7-Core-7.1.4.zip
+Add classpath:	lib\barcodes-7.1.4-javadoc.jar
+Add classpath:	lib\barcodes-7.1.4-sources.jar
+Add classpath:	lib\barcodes-7.1.4.jar
+Add classpath:	lib\font-asian-7.1.4.jar
+Add classpath:	lib\forms-7.1.4-javadoc.jar
+Add classpath:	lib\forms-7.1.4-sources.jar
+Add classpath:	lib\forms-7.1.4.jar
+Add classpath:	lib\hyph-7.1.4.jar
+Add classpath:	lib\io-7.1.4-javadoc.jar
+Add classpath:	lib\io-7.1.4-sources.jar
+Add classpath:	lib\io-7.1.4.jar
+Add classpath:	lib\kernel-7.1.4-javadoc.jar
+Add classpath:	lib\kernel-7.1.4-sources.jar
+Add classpath:	lib\kernel-7.1.4.jar
+Add classpath:	lib\layout-7.1.4-javadoc.jar
+Add classpath:	lib\layout-7.1.4-sources.jar
+Add classpath:	lib\layout-7.1.4.jar
+Add classpath:	lib\pdfa-7.1.4-javadoc.jar
+Add classpath:	lib\pdfa-7.1.4-sources.jar
+Add classpath:	lib\pdfa-7.1.4.jar
+Add classpath:	lib\pdftest-7.1.4-javadoc.jar
+Add classpath:	lib\pdftest-7.1.4-sources.jar
+Add classpath:	lib\pdftest-7.1.4.jar
+Add classpath:	lib\sign-7.1.4-javadoc.jar
+Add classpath:	lib\sign-7.1.4-sources.jar
+Add classpath:	lib\sign-7.1.4.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-javadoc.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-sources.jar
+Add classpath:	lib\styled-xml-parser-7.1.4.jar
+Add classpath:	lib\svg-7.1.4-javadoc.jar
+Add classpath:	lib\svg-7.1.4-sources.jar
+Add classpath:	lib\svg-7.1.4.jar
+Add classpath:	lib\slf4j-api-2.0.9.jar
+Add classpath:	lib\slf4j-simple-2.0.9.jar
+Add classpath:	lib\fontbox-2.0.34.jar
+Add classpath:	lib\pdfbox-2.0.34.jar
+Add classpath:	lib\pdfbox-app-3.0.5.jar
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe;lib\miglayout-4.0.jar;lib\TimingFramework-0.55.jar;lib\flatlaf-3.5.jar;lib\mysql-connector-java-8.0.18.jar;lib\flatlaf-extras-3.4.1.jar;lib\swing-toast-notifications-1.0.2.jar;lib\flatlaf-3.4.1.jar;lib\jsvg-1.4.0.jar;lib\TimingFramework-0.55.jar;lib\miglayout-4.0.jar;lib\mysql-connector-java-8.0.18.jar;lib\Buttons.jar;lib\iText7-Core-7.1.4.zip;lib\barcodes-7.1.4-javadoc.jar;lib\barcodes-7.1.4-sources.jar;lib\barcodes-7.1.4.jar;lib\font-asian-7.1.4.jar;lib\forms-7.1.4-javadoc.jar;lib\forms-7.1.4-sources.jar;lib\forms-7.1.4.jar;lib\hyph-7.1.4.jar;lib\io-7.1.4-javadoc.jar;lib\io-7.1.4-sources.jar;lib\io-7.1.4.jar;lib\kernel-7.1.4-javadoc.jar;lib\kernel-7.1.4-sources.jar;lib\kernel-7.1.4.jar;lib\layout-7.1.4-javadoc.jar;lib\layout-7.1.4-sources.jar;lib\layout-7.1.4.jar;lib\pdfa-7.1.4-javadoc.jar;lib\pdfa-7.1.4-sources.jar;lib\pdfa-7.1.4.jar;lib\pdftest-7.1.4-javadoc.jar;lib\pdftest-7.1.4-sources.jar;lib\pdftest-7.1.4.jar;lib\sign-7.1.4-javadoc.jar;lib\sign-7.1.4-sources.jar;lib\sign-7.1.4.jar;lib\styled-xml-parser-7.1.4-javadoc.jar;lib\styled-xml-parser-7.1.4-sources.jar;lib\styled-xml-parser-7.1.4.jar;lib\svg-7.1.4-javadoc.jar;lib\svg-7.1.4-sources.jar;lib\svg-7.1.4.jar;lib\slf4j-api-2.0.9.jar;lib\slf4j-simple-2.0.9.jar;lib\fontbox-2.0.34.jar;lib\pdfbox-2.0.34.jar;lib\pdfbox-app-3.0.5.jar" Main
+Args length:	1378/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	Yes
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Check javac:	C:\Program Files\Java\jdk-18\bin\javac.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\flatlaf-3.5.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\flatlaf-extras-3.4.1.jar
+Add classpath:	lib\swing-toast-notifications-1.0.2.jar
+Add classpath:	lib\flatlaf-3.4.1.jar
+Add classpath:	lib\jsvg-1.4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\Buttons.jar
+Add classpath:	lib\iText7-Core-7.1.4.zip
+Add classpath:	lib\barcodes-7.1.4-javadoc.jar
+Add classpath:	lib\barcodes-7.1.4-sources.jar
+Add classpath:	lib\barcodes-7.1.4.jar
+Add classpath:	lib\font-asian-7.1.4.jar
+Add classpath:	lib\forms-7.1.4-javadoc.jar
+Add classpath:	lib\forms-7.1.4-sources.jar
+Add classpath:	lib\forms-7.1.4.jar
+Add classpath:	lib\hyph-7.1.4.jar
+Add classpath:	lib\io-7.1.4-javadoc.jar
+Add classpath:	lib\io-7.1.4-sources.jar
+Add classpath:	lib\io-7.1.4.jar
+Add classpath:	lib\kernel-7.1.4-javadoc.jar
+Add classpath:	lib\kernel-7.1.4-sources.jar
+Add classpath:	lib\kernel-7.1.4.jar
+Add classpath:	lib\layout-7.1.4-javadoc.jar
+Add classpath:	lib\layout-7.1.4-sources.jar
+Add classpath:	lib\layout-7.1.4.jar
+Add classpath:	lib\pdfa-7.1.4-javadoc.jar
+Add classpath:	lib\pdfa-7.1.4-sources.jar
+Add classpath:	lib\pdfa-7.1.4.jar
+Add classpath:	lib\pdftest-7.1.4-javadoc.jar
+Add classpath:	lib\pdftest-7.1.4-sources.jar
+Add classpath:	lib\pdftest-7.1.4.jar
+Add classpath:	lib\sign-7.1.4-javadoc.jar
+Add classpath:	lib\sign-7.1.4-sources.jar
+Add classpath:	lib\sign-7.1.4.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-javadoc.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-sources.jar
+Add classpath:	lib\styled-xml-parser-7.1.4.jar
+Add classpath:	lib\svg-7.1.4-javadoc.jar
+Add classpath:	lib\svg-7.1.4-sources.jar
+Add classpath:	lib\svg-7.1.4.jar
+Add classpath:	lib\slf4j-api-2.0.9.jar
+Add classpath:	lib\slf4j-simple-2.0.9.jar
+Add classpath:	lib\fontbox-2.0.34.jar
+Add classpath:	lib\pdfbox-2.0.34.jar
+Add classpath:	lib\pdfbox-app-3.0.5.jar
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe;lib\miglayout-4.0.jar;lib\TimingFramework-0.55.jar;lib\flatlaf-3.5.jar;lib\mysql-connector-java-8.0.18.jar;lib\flatlaf-extras-3.4.1.jar;lib\swing-toast-notifications-1.0.2.jar;lib\flatlaf-3.4.1.jar;lib\jsvg-1.4.0.jar;lib\TimingFramework-0.55.jar;lib\miglayout-4.0.jar;lib\mysql-connector-java-8.0.18.jar;lib\Buttons.jar;lib\iText7-Core-7.1.4.zip;lib\barcodes-7.1.4-javadoc.jar;lib\barcodes-7.1.4-sources.jar;lib\barcodes-7.1.4.jar;lib\font-asian-7.1.4.jar;lib\forms-7.1.4-javadoc.jar;lib\forms-7.1.4-sources.jar;lib\forms-7.1.4.jar;lib\hyph-7.1.4.jar;lib\io-7.1.4-javadoc.jar;lib\io-7.1.4-sources.jar;lib\io-7.1.4.jar;lib\kernel-7.1.4-javadoc.jar;lib\kernel-7.1.4-sources.jar;lib\kernel-7.1.4.jar;lib\layout-7.1.4-javadoc.jar;lib\layout-7.1.4-sources.jar;lib\layout-7.1.4.jar;lib\pdfa-7.1.4-javadoc.jar;lib\pdfa-7.1.4-sources.jar;lib\pdfa-7.1.4.jar;lib\pdftest-7.1.4-javadoc.jar;lib\pdftest-7.1.4-sources.jar;lib\pdftest-7.1.4.jar;lib\sign-7.1.4-javadoc.jar;lib\sign-7.1.4-sources.jar;lib\sign-7.1.4.jar;lib\styled-xml-parser-7.1.4-javadoc.jar;lib\styled-xml-parser-7.1.4-sources.jar;lib\styled-xml-parser-7.1.4.jar;lib\svg-7.1.4-javadoc.jar;lib\svg-7.1.4-sources.jar;lib\svg-7.1.4.jar;lib\slf4j-api-2.0.9.jar;lib\slf4j-simple-2.0.9.jar;lib\fontbox-2.0.34.jar;lib\pdfbox-2.0.34.jar;lib\pdfbox-app-3.0.5.jar" Main
+Args length:	1378/32768 chars
+Exit code:	0
+
+
+Version:	3.50
+CmdLine:	C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	C:\Users\Bezara\Desktop\Fokontany01\out\.
+Requires JDK:	Yes
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = 
+Substitute:	PATH = C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+JRE paths:	;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\xampp\php;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\;C:\Program Files\Java\jdk-18\bin;C:\Program Files\Java\jdk-18;C:\Program Files (x86)\Python\Scripts\;C:\Program Files (x86)\Python\;C:\Users\Bezara\AppData\Local\Programs\Python\Launcher\;C:\Users\Bezara\AppData\Local\Microsoft\WindowsApps;;C:\Program Files\Microsoft VS Code\bin;C:\Users\Bezara\AppData\Roaming\npm;C:\Program Files\Java\jdk-18\bin
+Check launcher:	C:\Program Files\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\java8path\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Common Files\Oracle\Java\javapath\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\system32\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\Wbem\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\WindowsPowerShell\v1.0\bin\javaw.exe (not found)
+Check launcher:	C:\Windows\System32\OpenSSH\bin\javaw.exe (not found)
+Check launcher:	C:\xampp\php\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Git\cmd\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\nodejs\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files (x86)\Dev-Cpp\MinGW64\bin\bin\javaw.exe (not found)
+Check launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe (OK)
+Check javac:	C:\Program Files\Java\jdk-18\bin\javac.exe (OK)
+Version string: 1.018.000 / 64-Bit (OK)
+Main class:	Main
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\flatlaf-3.5.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\flatlaf-extras-3.4.1.jar
+Add classpath:	lib\swing-toast-notifications-1.0.2.jar
+Add classpath:	lib\flatlaf-3.4.1.jar
+Add classpath:	lib\jsvg-1.4.0.jar
+Add classpath:	lib\TimingFramework-0.55.jar
+Add classpath:	lib\miglayout-4.0.jar
+Add classpath:	lib\mysql-connector-java-8.0.18.jar
+Add classpath:	lib\Buttons.jar
+Add classpath:	lib\iText7-Core-7.1.4.zip
+Add classpath:	lib\barcodes-7.1.4-javadoc.jar
+Add classpath:	lib\barcodes-7.1.4-sources.jar
+Add classpath:	lib\barcodes-7.1.4.jar
+Add classpath:	lib\font-asian-7.1.4.jar
+Add classpath:	lib\forms-7.1.4-javadoc.jar
+Add classpath:	lib\forms-7.1.4-sources.jar
+Add classpath:	lib\forms-7.1.4.jar
+Add classpath:	lib\hyph-7.1.4.jar
+Add classpath:	lib\io-7.1.4-javadoc.jar
+Add classpath:	lib\io-7.1.4-sources.jar
+Add classpath:	lib\io-7.1.4.jar
+Add classpath:	lib\kernel-7.1.4-javadoc.jar
+Add classpath:	lib\kernel-7.1.4-sources.jar
+Add classpath:	lib\kernel-7.1.4.jar
+Add classpath:	lib\layout-7.1.4-javadoc.jar
+Add classpath:	lib\layout-7.1.4-sources.jar
+Add classpath:	lib\layout-7.1.4.jar
+Add classpath:	lib\pdfa-7.1.4-javadoc.jar
+Add classpath:	lib\pdfa-7.1.4-sources.jar
+Add classpath:	lib\pdfa-7.1.4.jar
+Add classpath:	lib\pdftest-7.1.4-javadoc.jar
+Add classpath:	lib\pdftest-7.1.4-sources.jar
+Add classpath:	lib\pdftest-7.1.4.jar
+Add classpath:	lib\sign-7.1.4-javadoc.jar
+Add classpath:	lib\sign-7.1.4-sources.jar
+Add classpath:	lib\sign-7.1.4.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-javadoc.jar
+Add classpath:	lib\styled-xml-parser-7.1.4-sources.jar
+Add classpath:	lib\styled-xml-parser-7.1.4.jar
+Add classpath:	lib\svg-7.1.4-javadoc.jar
+Add classpath:	lib\svg-7.1.4-sources.jar
+Add classpath:	lib\svg-7.1.4.jar
+Add classpath:	lib\slf4j-api-2.0.9.jar
+Add classpath:	lib\slf4j-simple-2.0.9.jar
+Add classpath:	lib\fontbox-2.0.34.jar
+Add classpath:	lib\pdfbox-2.0.34.jar
+Add classpath:	lib\pdfbox-app-3.0.5.jar
+Launcher:	C:\Program Files\Java\jdk-18\bin\javaw.exe
+Launcher args:	-classpath "C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe;lib\miglayout-4.0.jar;lib\TimingFramework-0.55.jar;lib\flatlaf-3.5.jar;lib\mysql-connector-java-8.0.18.jar;lib\flatlaf-extras-3.4.1.jar;lib\swing-toast-notifications-1.0.2.jar;lib\flatlaf-3.4.1.jar;lib\jsvg-1.4.0.jar;lib\TimingFramework-0.55.jar;lib\miglayout-4.0.jar;lib\mysql-connector-java-8.0.18.jar;lib\Buttons.jar;lib\iText7-Core-7.1.4.zip;lib\barcodes-7.1.4-javadoc.jar;lib\barcodes-7.1.4-sources.jar;lib\barcodes-7.1.4.jar;lib\font-asian-7.1.4.jar;lib\forms-7.1.4-javadoc.jar;lib\forms-7.1.4-sources.jar;lib\forms-7.1.4.jar;lib\hyph-7.1.4.jar;lib\io-7.1.4-javadoc.jar;lib\io-7.1.4-sources.jar;lib\io-7.1.4.jar;lib\kernel-7.1.4-javadoc.jar;lib\kernel-7.1.4-sources.jar;lib\kernel-7.1.4.jar;lib\layout-7.1.4-javadoc.jar;lib\layout-7.1.4-sources.jar;lib\layout-7.1.4.jar;lib\pdfa-7.1.4-javadoc.jar;lib\pdfa-7.1.4-sources.jar;lib\pdfa-7.1.4.jar;lib\pdftest-7.1.4-javadoc.jar;lib\pdftest-7.1.4-sources.jar;lib\pdftest-7.1.4.jar;lib\sign-7.1.4-javadoc.jar;lib\sign-7.1.4-sources.jar;lib\sign-7.1.4.jar;lib\styled-xml-parser-7.1.4-javadoc.jar;lib\styled-xml-parser-7.1.4-sources.jar;lib\styled-xml-parser-7.1.4.jar;lib\svg-7.1.4-javadoc.jar;lib\svg-7.1.4-sources.jar;lib\svg-7.1.4.jar;lib\slf4j-api-2.0.9.jar;lib\slf4j-simple-2.0.9.jar;lib\fontbox-2.0.34.jar;lib\pdfbox-2.0.34.jar;lib\pdfbox-app-3.0.5.jar" Main
+Args length:	1378/32768 chars
+Exit code:	0

@@ -136,6 +136,9 @@
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/Icon/icons8_list_view_20px.png"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="CERTIFICAT"/>
               </Properties>
             </Component>
@@ -204,7 +207,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/Icon/3.png"/>
             </Property>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Effectuer une recherche&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Effectuer une recherche &lt;br&gt;ou Ctrl + F&lt;/i&gt;&lt;/html&gt;"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="findRActionPerformed"/>
@@ -321,7 +324,7 @@
               <Image iconType="3" name="/Icon/exit.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Quitter"/>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Quitter l&apos;application&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Quitter l&apos;application&lt;br&gt;ou Ctrl + Q&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
@@ -339,10 +342,13 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/Icon/print (2).png"/>
+              <Image iconType="3" name="/Icon/icons8_print_20px.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Imprimer"/>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour effetuer une impression apres &lt;br&gt; avoir cliquer le boutton &lt;b&gt;aper&#xe7;u&lt;b&gt;&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour effetuer une impression apres &lt;br&gt; avoir cliquer le boutton &lt;b&gt;aper&#xe7;u&lt;b&gt;&lt;br&gt;ouRacourchi  Ctrl + P&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="disabledIcon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/Icon/icons8_printer_error_20px.png"/>
+            </Property>
             <Property name="enabled" type="boolean" value="false"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
@@ -361,10 +367,13 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/Icon/icons8_save_16px.png"/>
+              <Image iconType="3" name="/Icon/icons8_save_20px_2.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Enregistrer"/>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour per&#xe7;uer votre certificat&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Cliquer pour per&#xe7;uer votre certificat&lt;br&gt;ou Ctrl + S&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="disabledIcon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/Icon/icons8_save_close_20px.png"/>
+            </Property>
             <Property name="enabled" type="boolean" value="false"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>

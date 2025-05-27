@@ -4,16 +4,19 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
 import entity.ConnectDb;
 import entity.Cotisation;
 import entity.Famille;
 import entity.Recu;
 import entity.TypeCotisation;
+import java.awt.Image;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.Date;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import printer.DateTimes;
@@ -29,7 +32,15 @@ public class SCotisation extends javax.swing.JPanel {
     /**
      * Creates new form SCotisation
      */
-    private final String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Recu\\";
+    private static String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Recu\\";
+
+    public static String getFilePath() {
+        return filePath;
+    }
+
+    public static void setFilePath(String filePath) {
+        SCotisation.filePath = filePath;
+    }
     private String fileName = null;
     private String fullPath = null;
     private Integer verif = null;
@@ -39,7 +50,7 @@ public class SCotisation extends javax.swing.JPanel {
     private Integer idCoti;
     private Integer prixCoti;
     private String typeCoti;
-    private Date dateRecu;
+    private String dateRecu;
 
     private Cotisation coti = null;
     private Recu recu = null;
@@ -63,6 +74,11 @@ public class SCotisation extends javax.swing.JPanel {
             }
 
         });
+
+        ShortCut.setShortCut(this, find, KeyEvent.VK_F, 128);
+        ShortCut.setShortCut(this, print, KeyEvent.VK_P, 128);
+        ShortCut.setShortCut(this, save, KeyEvent.VK_S, 128);
+        ShortCut.setShortCut(this, exit, KeyEvent.VK_Q, 128);
     }
 
     private static boolean isInt(String str) {
@@ -145,6 +161,7 @@ public class SCotisation extends javax.swing.JPanel {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_get_revenue_24px.png"))); // NOI18N
         jLabel1.setText("Effetuer une cotisation");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -168,9 +185,11 @@ public class SCotisation extends javax.swing.JPanel {
         jPanel6.setOpaque(false);
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_choice_20px.png"))); // NOI18N
         jLabel4.setText("Type :");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_expensive_20px.png"))); // NOI18N
         jLabel5.setText("Prix :");
 
         prixC.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -252,7 +271,7 @@ public class SCotisation extends javax.swing.JPanel {
         find.setForeground(new java.awt.Color(255, 255, 255));
         find.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
         find.setText("Rechercher");
-        find.setToolTipText("<html><i>Cliquer pour valider votre recherche</i></html>");
+        find.setToolTipText("<html><i>Cliquer pour valider votre recherche<br>ou Ctrl + F</i></html>");
         find.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         find.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -266,7 +285,7 @@ public class SCotisation extends javax.swing.JPanel {
         print.setForeground(new java.awt.Color(255, 255, 255));
         print.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/print (2).png"))); // NOI18N
         print.setText("Imprimer");
-        print.setToolTipText("<html><i>Cliquer pour imprimer votre reçu</i></html>");
+        print.setToolTipText("<html><i>Cliquer pour imprimer votre reçu <br>ou Ctrl + P</i></html>");
         print.setEnabled(false);
         print.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         print.addActionListener(new java.awt.event.ActionListener() {
@@ -327,9 +346,9 @@ public class SCotisation extends javax.swing.JPanel {
 
         save.setBackground(new java.awt.Color(0, 51, 51));
         save.setForeground(new java.awt.Color(255, 255, 255));
-        save.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
+        save.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_20px_2.png"))); // NOI18N
         save.setText("Enregistrer");
-        save.setToolTipText("<html><i>Cliquer pour enregistrer</i></html>");
+        save.setToolTipText("<html><i>Cliquer pour enregistrer</i><br>ou Ctrl + S</html>");
         save.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         save.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -341,7 +360,7 @@ public class SCotisation extends javax.swing.JPanel {
         exit.setForeground(new java.awt.Color(255, 255, 255));
         exit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         exit.setText("Quitter");
-        exit.setToolTipText("<html><i>Quitter l'application</i></html>");
+        exit.setToolTipText("<html><i>Quitter l'application<br>ou Ctrl + Q</i></html>");
         exit.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         exit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -402,8 +421,7 @@ public class SCotisation extends javax.swing.JPanel {
 
     private void exitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitActionPerformed
         // TODO add your handling code here:
-        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
-                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
         if (choix == 0) {
             System.exit(0);
         }
@@ -413,6 +431,7 @@ public class SCotisation extends javax.swing.JPanel {
         // TODO add your handling code here:
         idTypeCoti = typeC.getSelectedIndex() + 1;
         typeCoti = (String) typeC.getSelectedItem();
+        dateRecu = DateTimes.getDateTime();
 
         if (isInt(prixC.getText())) {
             prixCoti = Integer.parseInt(prixC.getText());
@@ -427,15 +446,25 @@ public class SCotisation extends javax.swing.JPanel {
                      */
                     typeCotisation = new TypeCotisation(idTypeCoti, typeCoti);
                     coti = new Cotisation(idCoti, prixCoti, typeCotisation);
-                    recu = new Recu(IDGenerator.getID(), DateTimes.getDateTime(), coti, famille);
+                    recu = new Recu(IDGenerator.getID(), dateRecu, coti, famille);
                     coti.insertAll();
                     JOptionPane.showMessageDialog(this, "<html><i>Enregistrement effectué avec succè <br>maintenant vous pouvez imprimer votre réçu</i>");
                     print.setEnabled(true);
 
                     fileName = coti.getComposer().getType() + recu.getDateRecu() + ".pdf";
-                    fullPath = filePath + fileName;
+                    fullPath = this.getFilePath() + fileName;
                     //Generate pdf file 
                     RecuGenerator.generatePDF(fullPath, recu, coti, famille);
+
+//                    Gete preview file 
+                    ImageIcon preview = RecuGenerator.getPreveiwImage(this.getFilePath() + fileName);
+                    Image form = preview.getImage().getScaledInstance(
+                            papierR.getWidth(), papierR.getHeight(), Image.SCALE_SMOOTH
+                    );
+
+                    if (preview != null) {
+                        papierR.setIcon(new ImageIcon(form));
+                    }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(this, "<html>Erreur lors de la creation réçu!</html>");
                 }
@@ -487,4 +516,5 @@ public class SCotisation extends javax.swing.JPanel {
     private javax.swing.JTable table;
     private javax.swing.JComboBox<String> typeC;
     // End of variables declaration//GEN-END:variables
+
 }

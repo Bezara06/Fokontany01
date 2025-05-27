@@ -4,10 +4,11 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
+import java.awt.event.KeyEvent;
 import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -25,6 +26,8 @@ public class Adresse extends javax.swing.JPanel {
 
     public Adresse() throws SQLException {
         initComponents();
+        ShortCut.setShortCut(this, button1, KeyEvent.VK_S, 128);
+        ShortCut.setShortCut(this, button2, KeyEvent.VK_Q, 128);
         group1.add(jCheckBox1);
         group1.add(jCheckBox2);
     }
@@ -66,6 +69,7 @@ public class Adresse extends javax.swing.JPanel {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_address_30px.png"))); // NOI18N
         jLabel1.setText("Collections de votre adresse");
         jLabel1.setOpaque(true);
 
@@ -234,7 +238,7 @@ public class Adresse extends javax.swing.JPanel {
 
         button1.setBackground(new java.awt.Color(0, 51, 51));
         button1.setForeground(new java.awt.Color(255, 255, 255));
-        button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_16px.png"))); // NOI18N
+        button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_save_20px_2.png"))); // NOI18N
         button1.setText("Enregistrer");
         button1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button1.addActionListener(new java.awt.event.ActionListener() {
@@ -270,8 +274,8 @@ public class Adresse extends javax.swing.JPanel {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(button2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(button1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(button1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(button2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -307,7 +311,7 @@ public class Adresse extends javax.swing.JPanel {
             adrss.insertAll();//Enresistrer adresse dans la base de donnee
             JOptionPane.showMessageDialog(this, "Enregistrée avec succès!");
         } catch (SQLException ex) {
-            Logger.getLogger(Adresse.class.getName()).log(Level.SEVERE, null, ex);
+            JOptionPane.showMessageDialog(this, "Enregistrée avec echèc!");
         }
     }//GEN-LAST:event_button1ActionPerformed
 
@@ -317,8 +321,7 @@ public class Adresse extends javax.swing.JPanel {
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
         // TODO add your handling code here:
-        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
-                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
         if (choix == 0) {
             System.exit(0);
         }

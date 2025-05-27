@@ -84,6 +84,9 @@
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/Icon/icons8_User_Shield_23px.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Option de connexion"/>
           </Properties>
         </Component>
@@ -152,7 +155,7 @@
               <Image iconType="3" name="/Icon/lock1.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Verifier"/>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Valider&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Valider ou Ctrl + Entrer&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
@@ -174,7 +177,7 @@
               <Image iconType="3" name="/Icon/exit.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Quitter"/>
-            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Quitter l&apos;application&lt;/i&gt;&lt;/html&gt;"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;&lt;i&gt;Quitter l&apos;application &lt;br&gt; ou Ctrl + Q&lt;/i&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>

@@ -12,12 +12,24 @@ import org.springframework.security.crypto.bcrypt.BCrypt;
  */
 public class PasswordUtil {
 
+    /**
+     *
+     * @param motDePasse
+     * @return String enrypted
+     */
     public static String creptPass(String motDePasse) {
         String hashed = BCrypt.hashpw(motDePasse, BCrypt.gensalt());
         return hashed;
     }
 
+    /**
+     *
+     * @param originPass
+     * @param cryptedPass
+     * @return true si verified sinon false
+     */
     public static boolean isEqual(String originPass, String cryptedPass) {
         return BCrypt.checkpw(originPass, cryptedPass);
     }
+//    UserSetting
 }

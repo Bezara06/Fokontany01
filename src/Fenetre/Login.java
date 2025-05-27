@@ -4,7 +4,14 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
+import Evennement.PasswordUtil;
+import entity.ConnectDb;
+import entity.Users;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,9 +24,21 @@ public class Login extends javax.swing.JPanel {
      * Creates new form Login
      */
     private Runnable isTrue;
+    private String uNames = null;
+    private String uPassword = null;
+//    private String crypted = null;
+    private boolean verifPass = false;
+
+    public static Users getUsers() {
+        return users;
+    }
+    private static Users users;
+    private List<Users> usersList = new ArrayList<>();
 
     public Login() throws SQLException {
         initComponents();
+        ShortCut.setShortCut(this, connecter, 10, 128);
+        ShortCut.setShortCut(this, button2, 81, 128);
     }
 
     public void setIsTrue(Runnable r) {
@@ -58,6 +77,7 @@ public class Login extends javax.swing.JPanel {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_User_Shield_23px.png"))); // NOI18N
         jLabel1.setText("Option de connexion");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -83,7 +103,7 @@ public class Login extends javax.swing.JPanel {
         connecter.setForeground(new java.awt.Color(255, 255, 255));
         connecter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/lock1.png"))); // NOI18N
         connecter.setText("Verifier");
-        connecter.setToolTipText("<html><i>Valider</i></html>");
+        connecter.setToolTipText("<html><i>Valider ou Ctrl + Entrer</i></html>");
         connecter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         connecter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -100,7 +120,7 @@ public class Login extends javax.swing.JPanel {
         button2.setForeground(new java.awt.Color(255, 255, 255));
         button2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         button2.setText("Quitter");
-        button2.setToolTipText("<html><i>Quitter l'application</i></html>");
+        button2.setToolTipText("<html><i>Quitter l'application <br> ou Ctrl + Q</i></html>");
         button2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -271,24 +291,52 @@ public class Login extends javax.swing.JPanel {
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
         // TODO add your handling code here:
-        int choix = JOptionPane.showConfirmDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?"
-                + "<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
         if (choix == 0) {
             System.exit(0);
         }
     }//GEN-LAST:event_button2ActionPerformed
 
     private void connecterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_connecterActionPerformed
-        // TODO add your handling code here:
-        String entered = new String(uPass.getPassword());
-        String nom = new String(uName.getText());
-        if (entered.equals("test") && nom.equalsIgnoreCase("BEZARA")) {
-            if (isTrue != null) {
-                isTrue.run();
+        try {
+            // TODO add your handling code here:
+            String entered = new String(uPass.getPassword());
+            String nom = new String(uName.getText());
+//            crypted = PasswordUtil.creptPass(entered);
+
+            java.sql.Connection con = ConnectDb.OpenCon();
+            java.sql.PreparedStatement pre = con.prepareStatement("SELECT uID, uName, uPass FROM user where uName LIKE(?)");
+            pre.setString(1, nom);
+            java.sql.ResultSet res = pre.executeQuery();
+            users = new Users();
+            while (res.next()) {
+                uNames = res.getString("uName");
+                uPassword = res.getString("uPass");
+                users.setuID(res.getLong("uID"));
             }
-        } else {
-            JOptionPane.showMessageDialog(uPass, "<html><i>Nom ou Mot de passe incorrecte</i></html>", "<html><b>Erreur :-)</b></html>", JOptionPane.ERROR_MESSAGE);
-            uPass.setText("");
+            users.setuName(uNames);
+            users.setuPass(uPassword);
+            if ((uNames != null) && (uPassword != null)) {
+                verifPass = PasswordUtil.isEqual(entered, uPassword);
+
+                if (verifPass == true) {
+                    if (isTrue != null) {
+                        isTrue.run();
+                        usersList.add(users);
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(this, "Mot de passe incorrect!");
+                    uPass.selectAll();
+                }
+            } else {
+                JOptionPane.showMessageDialog(uPass, "<html><i>Utilisateur n'existe pas!</i></html>", "<html><b>Erreur :-)</b></html>", JOptionPane.ERROR_MESSAGE);
+                uName.selectAll();
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Erreur de serveur !");
+        } finally {
+            uPassword = null;
+            uNames = null;
         }
     }//GEN-LAST:event_connecterActionPerformed
 
