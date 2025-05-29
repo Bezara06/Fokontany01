@@ -10,6 +10,9 @@ import Evennement.PasswordUtil;
 import Fenetre.Adresse;
 import Fenetre.Aide;
 import Fenetre.Fond;
+import Fenetre.ListeCertificat;
+import Fenetre.ListeCotisation;
+import Fenetre.ListeResident;
 import Fenetre.Login;
 import Fenetre.Racourchi;
 import Fenetre.SCertificat;
@@ -44,11 +47,11 @@ import org.jdesktop.animation.timing.TimingTarget;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 
 public class Main extends javax.swing.JFrame {
-
+    
     public static Users getActiveUser() {
         return activeUser;
     }
-
+    
     private MigLayout layout;
     private Menu menu;
     private Header header;
@@ -73,7 +76,7 @@ public class Main extends javax.swing.JFrame {
      * test public methode changement du private en public
      */
     private boolean theme = true;
-
+    
     private Login login;
 
     /*    private SaisieParent sp;
@@ -167,6 +170,7 @@ public class Main extends javax.swing.JFrame {
             header = new Header();
             main = new Fond();
             login = new Login();
+
             /*    sp = new SaisieParent();
             adresse = new Adresse();
             sCoti = new SCotisation();
@@ -175,12 +179,20 @@ public class Main extends javax.swing.JFrame {
             rac = new Racourchi();
 
             sCerti.setFilePath(loadDirectory());*/
-
             menu.addEvent(new EventMenuSelected() {
                 @Override
                 public void menuSelected(int menuIndex, int subMenuIndex) {
                     System.out.println("Menu Index : " + menuIndex + " SubMenu Index " + subMenuIndex);
                     //menu et sous menu select
+                    if (menuIndex == 0) {
+                        if (subMenuIndex == 0) {
+                            main.showForm(new ListeResident());
+                        } else if (subMenuIndex == 1) {
+                            main.showForm(new ListeCotisation());
+                        } else if (subMenuIndex == 2) {
+                            main.showForm(new ListeCertificat());
+                        }
+                    }
                     if (menuIndex == 1) {//menu debut-1
                         if (subMenuIndex == 0) {
                             try {
@@ -188,24 +200,24 @@ public class Main extends javax.swing.JFrame {
                             } catch (SQLException ex) {
                                 JOptionPane.showMessageDialog(main, "Serveur déconnecté");
                             }
-
+                            
                         } else if (subMenuIndex == 1) {
                             try {
                                 main.showForm(new Adresse());
                             } catch (SQLException ex) {
                                 JOptionPane.showMessageDialog(main, "Serveur déconnecté");
                             }
-
+                            
                         } else if (subMenuIndex == 2) {
                             try {
                                 main.showForm(new SCotisation());
                             } catch (SQLException ex) {
                                 JOptionPane.showMessageDialog(main, "Serveur déconnecté");
                             }
-
+                            
                         }
                     }
-
+                    
                     if (menuIndex == 2) {
                         if (subMenuIndex == 0) {
                             try {
@@ -213,32 +225,32 @@ public class Main extends javax.swing.JFrame {
                             } catch (SQLException ex) {
                                 JOptionPane.showMessageDialog(main, "Serveur déconnecté");
                             }
-
+                            
                         } else if (subMenuIndex == 1) {
-
+                            
                         } else if (subMenuIndex == 2) {
-
+                            
                         }
                     }
-
+                    
                     if (menuIndex == 3) {
                         if (subMenuIndex == 0) {
-                            fileChoser = new JFileChooser();
+                            fileChoser = new JFileChooser(loadDirectory(CONFIG_FILE));
                             fileChoser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
                             fileChoser.setDialogTitle("Choir un fichier !");
                             int result = fileChoser.showSaveDialog(main);
-
+                            
                             if (result == JFileChooser.APPROVE_OPTION) {
                                 saveDirectory(fileChoser.getSelectedFile().getPath() + "\\", CONFIG_FILE);
                                 SCertificat.setFilePath(loadDirectory(CONFIG_FILE));
                             }
 //
                         } else if (subMenuIndex == 1) {
-                            fileChoser = new JFileChooser();
+                            fileChoser = new JFileChooser(loadDirectory(CONFIG_RECU));
                             fileChoser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
                             fileChoser.setDialogTitle("Choir un fichier !");
                             int result = fileChoser.showSaveDialog(main);
-
+                            
                             if (result == JFileChooser.APPROVE_OPTION) {
                                 System.out.println(fileChoser.getSelectedFile().getPath());
                                 saveDirectory(fileChoser.getSelectedFile().getPath() + "\\", CONFIG_RECU);
@@ -251,7 +263,7 @@ public class Main extends javax.swing.JFrame {
                     }
                     if (menuIndex == 4) {
                         if (subMenuIndex == 0) {
-
+                            
                         } else if (subMenuIndex == 1) {
                         }
                     }
@@ -262,12 +274,12 @@ public class Main extends javax.swing.JFrame {
                             main.showForm(new Racourchi());
                         }
                     }
-
+                    
                     if (menuIndex == 6) {
                         String wrong = "";
                         if (subMenuIndex == 0) {
                             String choix = null;
-
+                            
                             do {
                                 choix = JOptionPane.showInputDialog(main, "<html><span style=\"color: red;\">" + wrong + "</span><br>Entrer votre mot de passe</html>", "Application vérrouillée", JOptionPane.QUESTION_MESSAGE);
                                 wrong = "Mot de passe incorrecte";
@@ -286,7 +298,7 @@ public class Main extends javax.swing.JFrame {
                     FlatAnimatedLafChange.showSnapshot();
                     FlatMacDarkLaf.setup();
                     FlatLaf.updateUI();
-
+                    
                     FlatAnimatedLafChange.hideSnapshotWithAnimation();
                     bg.setBackground(new java.awt.Color(51, 51, 51));
                 });
@@ -296,7 +308,7 @@ public class Main extends javax.swing.JFrame {
                     FlatAnimatedLafChange.showSnapshot();
                     FlatMacLightLaf.setup();
                     FlatLaf.updateUI();
-
+                    
                     FlatAnimatedLafChange.hideSnapshotWithAnimation();
                     bg.setBackground(new java.awt.Color(255, 255, 255));
                 });
@@ -354,13 +366,13 @@ Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
                     layout.setComponentConstraints(menu, "w " + width + "!, spany2");
                     menu.revalidate();
                 }
-
+                
                 @Override
                 public void end() {
                     menu.setShowMenu(!menu.isShowMenu());
                     menu.setEnableMenu(true);
                 }
-
+                
             };
             animator = new Animator(500, target);
             animator.setResolution(0);
@@ -379,13 +391,13 @@ Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
             login.setIsTrue(() -> {
                 menu.setVisible(true);
                 menu.setEnableMenu(true);
-
+                
                 activeUser = Login.getUsers();
-
+                
                 uSession = Login.getUsers().getuName();
                 uPassWord = Login.getUsers().getuPass();
                 uID = Login.getUsers().getuID();
-
+                
                 System.out.println(uID + uSession + uPassWord);
                 try {
                     main.showForm(new SaisieParent());
@@ -398,9 +410,9 @@ Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
             JOptionPane.showMessageDialog(this, "Serveur déconnecté");
             System.exit(0);
         }
-
+        
     }
-
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

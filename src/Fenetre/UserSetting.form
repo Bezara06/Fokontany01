@@ -142,6 +142,7 @@
               <Image iconType="3" name="/Icon/icons8_edit_file_24px_1.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Appliquer"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;Appliquer votre modification &lt;span style=&quot;color: green;&quot;&gt;Ctrl + A&lt;/span&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
@@ -162,10 +163,14 @@
               <Image iconType="3" name="/Icon/icons8_no_23px.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Annuler"/>
+            <Property name="toolTipText" type="java.lang.String" value="&lt;html&gt;Annuler votre modification &lt;span style=&quot;color: red;&quot;&gt; Ctrl + X&lt;/span&gt;&lt;/html&gt;"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="button1ActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

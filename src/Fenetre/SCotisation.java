@@ -5,6 +5,7 @@
 package Fenetre;
 
 import Boutton.ShortCut;
+import Evennement.Notification;
 import entity.ConnectDb;
 import entity.Cotisation;
 import entity.Famille;
@@ -17,6 +18,7 @@ import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.sql.SQLException;
 import javax.swing.ImageIcon;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import printer.DateTimes;
@@ -119,7 +121,7 @@ public class SCotisation extends javax.swing.JPanel {
                 });
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Erreur de serveur!");
+            Notification.showPopup(new JFrame(), "<html><span style=\"color: red;\">Erreur de serveur!</span></html>", 2000);
         }
     }
 

@@ -4,10 +4,13 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
+import Evennement.Notification;
 import entity.ConnectDb;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.sql.SQLException;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -24,6 +27,7 @@ public class ListeCotisation extends javax.swing.JPanel {
      */
     public ListeCotisation() {
         initComponents();
+
         model = (DefaultTableModel) listeTable.getModel();
         afficherPar(0);
         listeTri.addItemListener(new ItemListener() {
@@ -35,6 +39,8 @@ public class ListeCotisation extends javax.swing.JPanel {
 //                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
             }
         });
+
+        ShortCut.setShortCut(this, listeAction, 70, 128);
     }
 
     private void afficherPar(Integer key) {
@@ -80,6 +86,32 @@ public class ListeCotisation extends javax.swing.JPanel {
         }
     }
 
+    private void chercherListe(String key) {
+        try {
+            model.setRowCount(0);
+            String select = "select * from listecotisation where idcotisation regexp ? or `type` regexp ? or nomfamille regexp ? or daterecu regexp ? ";
+            java.sql.Connection con = ConnectDb.OpenCon();
+            java.sql.PreparedStatement pre = con.prepareStatement(select);
+            pre.setString(1, key);
+            pre.setString(2, key);
+            pre.setString(3, key);
+            pre.setString(4, key);
+            java.sql.ResultSet res = pre.executeQuery();
+
+            while (res.next()) {
+                model.addRow(new Object[]{
+                    res.getLong(1),
+                    res.getString(2),
+                    res.getString(3),
+                    res.getLong(4),
+                    res.getString(5)
+                });
+            }
+        } catch (SQLException ex) {
+            Notification.showPopup(new JFrame(), "<html><span style=\"color: red;\">Aucun résultat!</span></html>", 2000);
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -115,8 +147,14 @@ public class ListeCotisation extends javax.swing.JPanel {
         listeAction.setForeground(new java.awt.Color(255, 255, 255));
         listeAction.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
         listeAction.setText("Rechercher");
+        listeAction.setToolTipText("<html>Chercher ou cliquer sur<span style=\"color: green;\"> Ctrl + F</span>");
         listeAction.setEffectColor(new java.awt.Color(255, 255, 255));
         listeAction.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        listeAction.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                listeActionActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -124,7 +162,7 @@ public class ListeCotisation extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 219, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(listeTri, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -135,17 +173,18 @@ public class ListeCotisation extends javax.swing.JPanel {
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(listeTri, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(listeFind, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(listeAction, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(17, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(listeFind, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(listeTri)
-                    .addComponent(listeAction, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         listeTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -164,11 +203,11 @@ public class ListeCotisation extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -177,10 +216,15 @@ public class ListeCotisation extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 318, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 303, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void listeActionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listeActionActionPerformed
+        // TODO add your handling code here:
+        chercherListe(listeFind.getText());
+    }//GEN-LAST:event_listeActionActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

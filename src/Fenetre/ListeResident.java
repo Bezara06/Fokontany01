@@ -4,10 +4,12 @@
  */
 package Fenetre;
 
+import Evennement.Notification;
 import entity.ConnectDb;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.sql.SQLException;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -81,6 +83,34 @@ public class ListeResident extends javax.swing.JPanel {
         }
     }
 
+    private void chercherListe(String key) {
+        try {
+            model.setRowCount(0);
+            String select = "select * from listeresident WHERE nomfamille regexp ? OR nom regexp ? OR prenom regexp ? OR datedenaissance regexp ? OR nomfonction regexp ? ";
+            java.sql.Connection con = ConnectDb.OpenCon();
+            java.sql.PreparedStatement pre = con.prepareStatement(select);
+            pre.setString(1, key);
+            pre.setString(2, key);
+            pre.setString(3, key);
+            pre.setString(4, key);
+            pre.setString(5, key);
+            System.out.println(pre);
+            java.sql.ResultSet res = pre.executeQuery();
+
+            while (res.next()) {
+                model.addRow(new Object[]{
+                    res.getString(1),
+                    res.getString(2),
+                    res.getString(3),
+                    res.getString(4),
+                    res.getString(5)
+                });
+            }
+        } catch (SQLException ex) {
+            Notification.showPopup(new JFrame(), "<html><span style=\"color: red;\">Aucun résultat!</span></html>", 2000);
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -126,6 +156,11 @@ public class ListeResident extends javax.swing.JPanel {
         listeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/3.png"))); // NOI18N
         listeButton.setText("Rechercher");
         listeButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        listeButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                listeButtonActionPerformed(evt);
+            }
+        });
 
         listeTri.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         listeTri.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nom", "Prenom", "Date", "Nom de famille", "Fonction", " " }));
@@ -150,16 +185,14 @@ public class ListeResident extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addGap(0, 0, Short.MAX_VALUE)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(listeFind, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(listeTri, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addComponent(jLabel1)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(listeButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(listeFind, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(listeTri, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(listeButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap())
         );
 
@@ -183,6 +216,11 @@ public class ListeResident extends javax.swing.JPanel {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 375, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void listeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listeButtonActionPerformed
+        // TODO add your handling code here:
+        chercherListe(listeFind.getText());
+    }//GEN-LAST:event_listeButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

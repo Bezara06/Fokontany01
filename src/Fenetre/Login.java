@@ -5,6 +5,7 @@
 package Fenetre;
 
 import Boutton.ShortCut;
+import Evennement.Notification;
 import Evennement.PasswordUtil;
 import entity.ConnectDb;
 import entity.Users;
@@ -12,6 +13,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.ImageIcon;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 /**
@@ -103,7 +105,7 @@ public class Login extends javax.swing.JPanel {
         connecter.setForeground(new java.awt.Color(255, 255, 255));
         connecter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/lock1.png"))); // NOI18N
         connecter.setText("Verifier");
-        connecter.setToolTipText("<html><i>Valider ou Ctrl + Entrer</i></html>");
+        connecter.setToolTipText("<html><i>Valider ou <span style=\"color: green;\"> Ctrl + Entrer</span></i></html>");
         connecter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         connecter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -120,7 +122,7 @@ public class Login extends javax.swing.JPanel {
         button2.setForeground(new java.awt.Color(255, 255, 255));
         button2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/exit.png"))); // NOI18N
         button2.setText("Quitter");
-        button2.setToolTipText("<html><i>Quitter l'application <br> ou Ctrl + Q</i></html>");
+        button2.setToolTipText("<html><i>Quitter l'application <br> ou<span style=\"color: green;\">  Ctrl + Q</span></i></html>");
         button2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         button2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -322,14 +324,15 @@ public class Login extends javax.swing.JPanel {
                 if (verifPass == true) {
                     if (isTrue != null) {
                         isTrue.run();
+                        Notification.showPopup(new JFrame(), "Connexion etablie", 2000);
                         usersList.add(users);
                     }
                 } else {
-                    JOptionPane.showMessageDialog(this, "Mot de passe incorrect!");
+                    Notification.showPopup(new JFrame(), "<html><span style=\"color: red;\">Mot de passe incorrecte!</span></html>", 2000);
                     uPass.selectAll();
                 }
             } else {
-                JOptionPane.showMessageDialog(uPass, "<html><i>Utilisateur n'existe pas!</i></html>", "<html><b>Erreur :-)</b></html>", JOptionPane.ERROR_MESSAGE);
+                Notification.showPopup(new JFrame(), "<html><span style=\"color: red;\"><i>Utilisateur n'existe pas!</i></span></html>", 2000);
                 uName.selectAll();
             }
         } catch (SQLException ex) {

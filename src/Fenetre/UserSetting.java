@@ -4,6 +4,7 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
 import Evennement.PasswordUtil;
 import entity.ConnectDb;
 import entity.Users;
@@ -39,6 +40,9 @@ public class UserSetting extends javax.swing.JPanel {
         initComponents();
         newPass.setVisible(false);
         newPassLabel.setVisible(false);
+
+        ShortCut.setShortCut(this, uSaveUpdate, 65, 128);
+        ShortCut.setShortCut(this, button1, 88, 128);
 
         newUser.addItemListener(new ItemListener() {
             @Override
@@ -292,6 +296,7 @@ public class UserSetting extends javax.swing.JPanel {
         uSaveUpdate.setForeground(new java.awt.Color(255, 255, 255));
         uSaveUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_edit_file_24px_1.png"))); // NOI18N
         uSaveUpdate.setText("Appliquer");
+        uSaveUpdate.setToolTipText("<html>Appliquer votre modification <span style=\"color: green;\">Ctrl + A</span></html>");
         uSaveUpdate.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         uSaveUpdate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -303,7 +308,13 @@ public class UserSetting extends javax.swing.JPanel {
         button1.setForeground(new java.awt.Color(255, 255, 255));
         button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_no_23px.png"))); // NOI18N
         button1.setText("Annuler");
+        button1.setToolTipText("<html>Annuler votre modification <span style=\"color: red;\"> Ctrl + X</span></html>");
         button1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        button1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                button1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -551,6 +562,7 @@ public class UserSetting extends javax.swing.JPanel {
                 saveNewUser(user);
                 uNameTMP = user.getuName();
                 user = null;
+
             } else {
                 JOptionPane.showMessageDialog(uNameLabel, "<html><i>Cette utilisateur Existe! <br> ou <br> champ(s) non complet!</i></html>");
             }
@@ -575,6 +587,18 @@ public class UserSetting extends javax.swing.JPanel {
             }
         }
     }//GEN-LAST:event_uSaveUpdateActionPerformed
+
+    private void button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button1ActionPerformed
+        // TODO add your handling code here:
+        user = null;
+        oldPassField.setText("");
+        newPass.setText("");
+        updateUser.setEnabled(false);
+        isNewUser = true;
+        isUpdateName = true;
+        isUpdatePass = false;
+        isUpdateAll = false;
+    }//GEN-LAST:event_button1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private Boutton.Button button1;
