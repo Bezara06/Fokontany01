@@ -87,7 +87,7 @@
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="listeFind" pref="193" max="32767" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="listeButton" min="-2" pref="120" max="-2" attributes="0"/>
+                  <Component id="listeAction" min="-2" pref="120" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -105,7 +105,7 @@
                                   <Component id="listeFind" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
                                   <Component id="listeTri" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="listeButton" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="listeAction" alignment="1" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
@@ -134,7 +134,7 @@
             </Property>
           </Properties>
         </Component>
-        <Component class="Boutton.Button" name="listeButton">
+        <Component class="Boutton.Button" name="listeAction">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="33" green="33" red="0" type="rgb"/>
@@ -151,7 +151,7 @@
             </Property>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="listeButtonActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="listeActionActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JComboBox" name="listeTri">

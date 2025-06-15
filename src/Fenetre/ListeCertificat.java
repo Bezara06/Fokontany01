@@ -4,6 +4,7 @@
  */
 package Fenetre;
 
+import Boutton.ShortCut;
 import Evennement.Notification;
 import entity.ConnectDb;
 import java.awt.event.ItemEvent;
@@ -38,6 +39,8 @@ public class ListeCertificat extends javax.swing.JPanel {
 //                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
             }
         });
+
+        ShortCut.setShortCut(this, listeAction, 70, 128);
     }
 
     private void afficherPar(Integer key) {
