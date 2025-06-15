@@ -69,7 +69,7 @@ public class ListeCertificat extends javax.swing.JPanel {
                     res.getLong(1),
                     res.getString(2),
                     res.getString(3),
-                    res.getString(4)
+                    res.getString(4) + "Ar"
                 });
             }
             System.out.println(pre);
@@ -96,7 +96,7 @@ public class ListeCertificat extends javax.swing.JPanel {
                     res.getLong(1),
                     res.getString(2),
                     res.getString(3),
-                    res.getLong(4)
+                    res.getLong(4) + "Ar"
                 });
             }
         } catch (SQLException ex) {

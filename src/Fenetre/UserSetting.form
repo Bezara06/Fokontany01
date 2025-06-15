@@ -41,7 +41,7 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <EmptySpace pref="15" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jPanel3" max="32767" attributes="0"/>
                   <Component id="jPanel4" max="32767" attributes="0"/>
@@ -378,24 +378,16 @@
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                              <Component id="jLabel10" max="32767" attributes="0"/>
-                              <Group type="102" attributes="0">
-                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="newPassLabel" max="32767" attributes="0"/>
-                                      <Component id="oldPassLabel" alignment="1" max="32767" attributes="0"/>
-                                      <Component id="uNameLabel" alignment="1" max="32767" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="uNameField" pref="252" max="32767" attributes="0"/>
-                                      <Component id="oldPassField" max="32767" attributes="0"/>
-                                      <Component id="newPass" max="32767" attributes="0"/>
-                                  </Group>
-                              </Group>
+                          <EmptySpace pref="20" max="32767" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="uNameLabel" max="32767" attributes="0"/>
+                              <Component id="uNameField" alignment="0" max="32767" attributes="0"/>
+                              <Component id="oldPassField" alignment="0" max="32767" attributes="0"/>
+                              <Component id="newPass" alignment="0" max="32767" attributes="0"/>
+                              <Component id="newPassLabel" pref="413" max="32767" attributes="0"/>
+                              <Component id="oldPassLabel" alignment="0" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace max="32767" attributes="0"/>
+                          <EmptySpace pref="20" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -403,23 +395,18 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="uNameLabel" max="32767" attributes="0"/>
-                              <Component id="uNameField" pref="30" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="uNameLabel" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="oldPassField" max="32767" attributes="0"/>
-                              <Component id="oldPassLabel" pref="30" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="uNameField" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="newPassLabel" pref="30" max="32767" attributes="0"/>
-                              <Component id="newPass" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="oldPassLabel" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jLabel10" pref="96" max="32767" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="oldPassField" min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <Component id="newPassLabel" min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <Component id="newPass" min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -481,18 +468,6 @@
                       <Image iconType="3" name="/Icon/icons8_password_23px.png"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nouveau mot de passe"/>
-                  </Properties>
-                </Component>
-                <Component class="javax.swing.JLabel" name="jLabel10">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Segoe UI" size="14" style="0"/>
-                    </Property>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                    </Property>
-                    <Property name="horizontalAlignment" type="int" value="0"/>
-                    <Property name="text" type="java.lang.String" value="&lt;html&gt;Tsy tsara raha irery ny lehilahy&lt;/html&gt;"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JPasswordField" name="oldPassField">

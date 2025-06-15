@@ -35,36 +35,36 @@ public class SCotisation extends javax.swing.JPanel {
      * Creates new form SCotisation
      */
     private static String filePath = "C:\\Users\\Bezara\\Documents\\Fokontany\\Recu\\";
-
+    
     public static String getFilePath() {
         return filePath;
     }
-
+    
     public static void setFilePath(String filePath) {
         SCotisation.filePath = filePath;
     }
     private String fileName = null;
     private String fullPath = null;
     private Integer verif = null;
-
+    
     private DefaultTableModel model;
     private Integer idTypeCoti;
     private Integer idCoti;
     private Integer prixCoti;
     private String typeCoti;
     private String dateRecu;
-
+    
     private Cotisation coti = null;
     private Recu recu = null;
     private TypeCotisation typeCotisation = null;
     private Famille famille = null;
-
+    
     public SCotisation() throws SQLException {
         initComponents();
         model = (DefaultTableModel) table.getModel();
         addType();
         initTable();
-
+        
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -74,15 +74,15 @@ public class SCotisation extends javax.swing.JPanel {
                     save.setEnabled(true);
                 }
             }
-
+            
         });
-
+        
         ShortCut.setShortCut(this, find, KeyEvent.VK_F, 128);
         ShortCut.setShortCut(this, print, KeyEvent.VK_P, 128);
         ShortCut.setShortCut(this, save, KeyEvent.VK_S, 128);
         ShortCut.setShortCut(this, exit, KeyEvent.VK_Q, 128);
     }
-
+    
     private static boolean isInt(String str) {
         try {
             Integer.parseInt(str);
@@ -91,19 +91,19 @@ public class SCotisation extends javax.swing.JPanel {
             return false;
         }
     }
-
+    
     private void addType() throws SQLException {
         java.sql.Connection con = ConnectDb.OpenCon();
         java.sql.Statement stat = con.createStatement();
         java.sql.ResultSet res = stat.executeQuery("select * from typecotisation;");
-
+        
         while (res.next()) {
             typeC.addItem(res.getString(2));
         }
-
+        
         con.close();
     }
-
+    
     private void initTable() {
         model.setRowCount(0);
         try {
@@ -111,9 +111,9 @@ public class SCotisation extends javax.swing.JPanel {
             java.sql.Connection con = ConnectDb.OpenCon();
             java.sql.Statement stat = con.createStatement();
             java.sql.ResultSet res = stat.executeQuery(select);
-
+            
             while (res.next()) {
-
+                
                 model.addRow(new Object[]{
                     res.getInt("IDFAMILLE"),
                     res.getString("NOMFAMILLE"),
@@ -204,10 +204,13 @@ public class SCotisation extends javax.swing.JPanel {
 
             },
             new String [] {
-                "ID famille", "Nom famille", "Quartier"
+                "<html><b>ID famille", "<html><b>Nom famille", "<html><b>Quartier"
             }
         ));
         table.setOpaque(false);
+        table.setRowHeight(40);
+        table.setRowMargin(5);
+        table.setSelectionBackground(new java.awt.Color(88, 56, 55));
         jScrollPane1.setViewportView(table);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -419,8 +422,9 @@ public class SCotisation extends javax.swing.JPanel {
 
     private void findActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_findActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_findActionPerformed
 
+    }//GEN-LAST:event_findActionPerformed
+    
     private void exitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitActionPerformed
         // TODO add your handling code here:
         int choix = JOptionPane.showOptionDialog(this, "<html><i>Vous voulez vraiment quitter cette application ?<i></html>", "<html><b>Fermer l'aplication</b></html>", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, new ImageIcon(getClass().getResource("/Icon/icons8_escape_23px.png")), new Object[]{"Oui", "Non"}, "Non");
@@ -428,17 +432,17 @@ public class SCotisation extends javax.swing.JPanel {
             System.exit(0);
         }
     }//GEN-LAST:event_exitActionPerformed
-
+    
     private void saveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveActionPerformed
         // TODO add your handling code here:
         idTypeCoti = typeC.getSelectedIndex() + 1;
         typeCoti = (String) typeC.getSelectedItem();
         dateRecu = DateTimes.getDateTime();
-
+        
         if (isInt(prixC.getText())) {
             prixCoti = Integer.parseInt(prixC.getText());
             idCoti = IDGenerator.getID();
-
+            
             if (famille == null) {
                 JOptionPane.showMessageDialog(this, "<html>Veuillez selectioner votre <br>nom de <b>famille</b> dans le tableau</html>");
             } else {
@@ -452,7 +456,8 @@ public class SCotisation extends javax.swing.JPanel {
                     coti.insertAll();
                     JOptionPane.showMessageDialog(this, "<html><i>Enregistrement effectué avec succè <br>maintenant vous pouvez imprimer votre réçu</i>");
                     print.setEnabled(true);
-
+                    prixC.setText("");
+                    
                     fileName = coti.getComposer().getType() + recu.getDateRecu() + ".pdf";
                     fullPath = this.getFilePath() + fileName;
                     //Generate pdf file 
@@ -463,7 +468,7 @@ public class SCotisation extends javax.swing.JPanel {
                     Image form = preview.getImage().getScaledInstance(
                             papierR.getWidth(), papierR.getHeight(), Image.SCALE_SMOOTH
                     );
-
+                    
                     if (preview != null) {
                         papierR.setIcon(new ImageIcon(form));
                     }
@@ -471,12 +476,12 @@ public class SCotisation extends javax.swing.JPanel {
                     JOptionPane.showMessageDialog(this, "<html>Erreur lors de la creation réçu!</html>");
                 }
             }
-
+            
         } else {
             JOptionPane.showMessageDialog(this, "<html>Veuillez entre un chiffre<br>au champ de prix!</html>");
         }
     }//GEN-LAST:event_saveActionPerformed
-
+    
     private void printActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printActionPerformed
         // TODO add your handling code here:
         if (verif == null) {

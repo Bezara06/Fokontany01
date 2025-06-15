@@ -6,6 +6,7 @@ package Fenetre;
 
 import Boutton.ShortCut;
 import Evennement.PasswordUtil;
+import com.formdev.flatlaf.FlatClientProperties;
 import entity.ConnectDb;
 import entity.Users;
 import java.awt.event.ItemEvent;
@@ -15,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import main.Main;
 import printer.IDGenerator;
+import raven.toast.Notifications;
 
 /**
  *
@@ -40,9 +42,19 @@ public class UserSetting extends javax.swing.JPanel {
         initComponents();
         newPass.setVisible(false);
         newPassLabel.setVisible(false);
-
+//        jPanel5.setLayout(new MigLayout("filly,wrap,insets 30 40 50 40, width 320", "[fill]", "[]20[][]15[][]30[]"));
         ShortCut.setShortCut(this, uSaveUpdate, 65, 128);
         ShortCut.setShortCut(this, button1, 88, 128);
+        oldPassField.putClientProperty(FlatClientProperties.STYLE, ""
+                + "showRevealButton:true;"
+                + "showCapsLock:true");
+        newPass.putClientProperty(FlatClientProperties.STYLE, ""
+                + "showRevealButton:true;"
+                + "showCapsLock:true");
+
+        oldPassField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Mot de passe");
+        newPass.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Nouveau mot de passe");
+        uNameField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Votre nom");
 
         newUser.addItemListener(new ItemListener() {
             @Override
@@ -133,7 +145,7 @@ public class UserSetting extends javax.swing.JPanel {
             pre.setString(2, users.getuName());
             pre.setString(3, users.getuPass());
             pre.executeUpdate();
-            JOptionPane.showMessageDialog(new JLabel(""), "<html><i>Utilisateur crée <br> et enregistré avec succès !</i></html>");
+            Notifications.getInstance().show(Notifications.Type.INFO, Notifications.Location.TOP_CENTER, "Utilisateur crée et enregistré avec succès !");
             System.out.println("User saved");
         } catch (SQLException ex) {
 //            JOptionPane.showMessageDialog(new JLabel(""), "Erreur de sarveur !");
@@ -161,7 +173,7 @@ public class UserSetting extends javax.swing.JPanel {
             pre.setString(1, userName);
             pre.setString(2, users.getuName());
             pre.executeUpdate();
-            JOptionPane.showMessageDialog(new JLabel(""), "<html><i>Votre nom à été odifiée <br> et enregistré avec succès !</i></html>");
+            Notifications.getInstance().show(Notifications.Type.INFO, Notifications.Location.TOP_CENTER, "Votre nom à été odifiée et enregistré avec succès !");
             System.out.println("User name saved");
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(new JLabel(""), "Erreur de sarveur !");
@@ -188,7 +200,7 @@ public class UserSetting extends javax.swing.JPanel {
             pre.setString(1, PasswordUtil.creptPass(newPassword));
             pre.setString(2, users.getuName());
             pre.executeUpdate();
-            JOptionPane.showMessageDialog(new JLabel(""), "<html><i>Votre mot de passe à été modifiée <br> et enregistré avec succès !</i></html>");
+            Notifications.getInstance().show(Notifications.Type.INFO, Notifications.Location.TOP_CENTER, "Votre mot de passe à été modifiée et enregistré avec succès !");
             System.out.println("User password saved");
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(new JLabel(""), "Erreur de sarveur !");
@@ -217,7 +229,7 @@ public class UserSetting extends javax.swing.JPanel {
             pre.setString(2, PasswordUtil.creptPass(newPassword));
             pre.setString(3, users.getuName());
             pre.executeUpdate();
-            JOptionPane.showMessageDialog(new JLabel(""), "<html><i>Votre nom et mot de passe ont été modifiés <br> et enregistré avec succès !</i></html>");
+            Notifications.getInstance().show(Notifications.Type.INFO, Notifications.Location.TOP_CENTER, "Votre nom et mot de passe ont été modifiés et enregistré avec succès !");
             System.out.println("User info saved");
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(new JLabel(""), "Erreur de sarveur !");
@@ -259,7 +271,6 @@ public class UserSetting extends javax.swing.JPanel {
         oldPassLabel = new javax.swing.JLabel();
         uNameField = new javax.swing.JTextField();
         newPassLabel = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
         oldPassField = new javax.swing.JPasswordField();
         newPass = new javax.swing.JPasswordField();
 
@@ -434,11 +445,6 @@ public class UserSetting extends javax.swing.JPanel {
         newPassLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_password_23px.png"))); // NOI18N
         newPassLabel.setText("Nouveau mot de passe");
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setText("<html>Tsy tsara raha irery ny lehilahy</html>");
-
         oldPassField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         newPass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -448,39 +454,32 @@ public class UserSetting extends javax.swing.JPanel {
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jLabel10)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(newPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(oldPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(uNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(uNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 252, Short.MAX_VALUE)
-                            .addComponent(oldPassField)
-                            .addComponent(newPass))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(uNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(uNameField)
+                    .addComponent(oldPassField)
+                    .addComponent(newPass)
+                    .addComponent(newPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 413, Short.MAX_VALUE)
+                    .addComponent(oldPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(uNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(uNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                .addComponent(uNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(oldPassField)
-                    .addComponent(oldPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                .addComponent(uNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(newPassLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
-                    .addComponent(newPass))
+                .addComponent(oldPassLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 96, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(oldPassField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(newPassLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(newPass, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jScrollPane1.setViewportView(jPanel5);
@@ -529,7 +528,7 @@ public class UserSetting extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -603,7 +602,6 @@ public class UserSetting extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private Boutton.Button button1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

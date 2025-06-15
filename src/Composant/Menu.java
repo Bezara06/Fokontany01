@@ -52,12 +52,16 @@ public class Menu extends javax.swing.JPanel {
         sp.setVerticalScrollBar(new ScrollBarCustom());
         layout = new MigLayout("wrap, fillx, insets 0", "[fill]", "[]0[]");
         panel.setLayout(layout);
+//        themeLight.setVisible(false);
     }
 
-    public void addchangeLightthemeEvent(ActionListener event) {
-        themeLight.addActionListener(event);
-    }
-
+//    public void addchangeLightthemeEvent(ActionListener event) {
+//        themeLight.addActionListener(event);
+//    }
+    /**
+     *
+     * @param event
+     */
     public void addchangeSombrethemeEvent(ActionListener event) {
         themeBlack.addActionListener(event);
     }
@@ -71,9 +75,9 @@ public class Menu extends javax.swing.JPanel {
      * Initialiser menu
      */
     public void initMenuItem() {
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_list_view_20px.png")), "Listes", "<html><i>Residents</i></html>", "<html><i>Cotisation</i></html>", "<html><i>Certificat</i></html>", "<html><i>Adresse</i></html>"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_list_view_20px.png")), "Listes", "<html><i>Residents</i></html>", "<html><i>Cotisation</i></html>", "<html><i>Certificat</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/5.png")), "Nouveau", "<html><i>Parents</i></html>", "<html><i>Adresse</i></html>", "<html><i>Cotisation</i></html>"));
-        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_print_20px.png")), "Imprimer", "<html><i>Certificat</i></html>", "<html><i>Factures</i></html>"));
+        addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_print_20px.png")), "Imprimer", "<html><i>Certificat</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/icons8_settings_20px_2.png")), "Paramètre", "<html><i>Emplacement certificat</i></html>", "<html><i>Emplacement réçu</i></html>", "<html><i>Compte</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/11.png")), "Contact", "<html><i>Tel: +261 34 66 435 87</i></html>", "<html><i>FaceBook: 3DEV</i></html>", "<html><i>Mail : anicebezara@gmail.com</i></html>"));
         addMenu(new ModelMenu(new ImageIcon(getClass().getResource("/Icon/10.png")), "Aide", "<html><i>Manuel d'utilisation</i></html>", "<html><i>Racourchi</i></html>"));
@@ -129,7 +133,6 @@ public class Menu extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         themeBlack = new Boutton.Button();
-        themeLight = new Boutton.Button();
         jLabel2 = new javax.swing.JLabel();
 
         sp.setBorder(null);
@@ -188,10 +191,8 @@ public class Menu extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
 
         themeBlack.setBackground(new java.awt.Color(0, 129, 117));
-        themeBlack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Sun_22px_1.png"))); // NOI18N
-
-        themeLight.setBackground(new java.awt.Color(0, 129, 117));
-        themeLight.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Sun_22px.png"))); // NOI18N
+        themeBlack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Icon/icons8_Sun_22px.png"))); // NOI18N
+        themeBlack.setToolTipText("Changer votre theme");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
@@ -204,25 +205,19 @@ public class Menu extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(themeLight, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(themeBlack, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(themeBlack, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(themeBlack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(themeLight, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(themeBlack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -272,6 +267,5 @@ public class Menu extends javax.swing.JPanel {
     private javax.swing.JPanel panel;
     private javax.swing.JScrollPane sp;
     private Boutton.Button themeBlack;
-    private Boutton.Button themeLight;
     // End of variables declaration//GEN-END:variables
 }

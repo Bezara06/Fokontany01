@@ -13,7 +13,7 @@ public class IDGenerator {
     public static Integer getID() {
         java.util.Date date = new java.util.Date();
         Long longs = date.getTime();
-        Integer id = -longs.intValue();
+        Integer id = Math.abs(longs.intValue());
         return id;
     }
 }

@@ -35,7 +35,7 @@
               <EmptySpace max="-2" attributes="0"/>
               <Component id="jPanel1" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="jScrollPane1" max="32767" attributes="0"/>
+              <Component id="jScrollPane1" pref="458" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -63,7 +63,7 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jLabel1" pref="34" max="32767" attributes="0"/>
+                  <Component id="jLabel1" max="32767" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -90,6 +90,9 @@
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <Properties>
         <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+        <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+          <Color id="Hand Cursor"/>
+        </Property>
         <Property name="opaque" type="boolean" value="false"/>
       </Properties>
 
@@ -104,17 +107,17 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="jLabel2" min="-2" pref="631" max="-2" attributes="0"/>
-                      <EmptySpace pref="513" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                      <Component id="jLabel2" pref="599" max="32767" attributes="0"/>
+                      <EmptySpace pref="20" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="jLabel2" pref="442" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                      <Component id="jLabel2" pref="860" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -126,8 +129,10 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;ol&gt;     &lt;li&gt;&lt;b&gt;Page d&apos;aide&lt;/b&gt;&lt;/li&gt;     &lt;p&gt;         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     &lt;/p&gt;     &lt;li&gt;&lt;b&gt;Page d&apos;aide&lt;/b&gt;&lt;/li&gt;     &lt;p&gt;         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     &lt;/p&gt;     &lt;li&gt;&lt;b&gt;Page d&apos;aide&lt;/b&gt;&lt;/li&gt;     &lt;p&gt;         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     &lt;/p&gt;     &lt;li&gt;&lt;b&gt;Page d&apos;aide&lt;/b&gt;&lt;/li&gt;     &lt;p&gt;         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     &lt;/p&gt;     &lt;li&gt;&lt;b&gt;Page d&apos;aide&lt;/b&gt;&lt;/li&gt;     &lt;p&gt;         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     &lt;/p&gt; &lt;/ol&gt;  &lt;/html&gt;"/>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt; &lt;h3&gt;1.Listes&lt;/h3&gt; &lt;b&gt;Residents&lt;/b&gt; &lt;p&gt;     Cette liste contient toutes les personnes enregistr&#xe9;es dans r&#xe9;sedent. Vous pouvez le trier par nom, pr&#xe9;nom     etc...! Et effectuer une recherche par nom pr&#xe9;nom etc... &lt;/p&gt; &lt;b&gt;Cotisation&lt;/b&gt; &lt;p&gt;     Cette liste contient toutes les cotisation enregistr&#xe9;es. Vous pouvez le trier par type, ref     etc...! Et effectuer une recherche en saisisant type,propri&#xe9;taire etc... &lt;/p&gt;  &lt;b&gt;Certificats&lt;/b&gt; &lt;p&gt;     Cette liste contient toutes les Certificats enregistr&#xe9;es. Vous pouvez le trier prix, motif     etc...! Et effectuer une recherche par type etc... &lt;/p&gt; &lt;h3&gt;2.Nouveau&lt;/h3&gt; &lt;b&gt;Parents&lt;/b&gt; &lt;p&gt;     Utiliser cette champ pour enregistr&#xe9;e nouveau personne, juste remplir tout les champs puis cliquer sur     enregistrer. &lt;/p&gt; &lt;b&gt;Adresse&lt;/b&gt; &lt;p&gt;     Utiliser cette champ pour enregistr&#xe9;e l&apos;adresse d&apos;une nouveau personne, juste remplir tout les champs puis     cliquer sur enregistrer. &lt;/p&gt;  &lt;b&gt;Cotisation&lt;/b&gt; &lt;p&gt;     Utiliser cette champ pour enregistr&#xe9;e nouveau cotisation, juste remplir tout les champs puis cliquer sur     enregistrer. Puis cliquer sur boutton imprimer pour avoir une r&#xe9;&#xe7;u de votre cotisation. &lt;/p&gt; &lt;h3&gt;3.Imprimer&lt;/h3&gt; &lt;b&gt;Certificat&lt;/b&gt; &lt;p&gt;     Utiliser cette champ pour cr&#xe9;er une Certificat, juste remplir tout les champs puis cliquer sur     enregistrer et Puis cliquer sur boutton imprimer pour imprimer votre certificat. &lt;/p&gt; &lt;h3&gt;4.Param&#xe8;tre&lt;/h3&gt; &lt;b&gt;Emplacement certificat&lt;/b&gt; &lt;p&gt;     C&apos;est juste s&#xe9;l&#xe9;ctionner une dossier pour stocker vos don&#xe9;es de certificat. &lt;/p&gt; &lt;b&gt;Emplacement r&#xe9;&#xe7;u&lt;/b&gt; &lt;p&gt;     C&apos;est juste s&#xe9;l&#xe9;ctionner une dossier pour stocker vos don&#xe9;es de r&#xe9;&#xe7;u &lt;/p&gt;  &lt;b&gt;Compte&lt;/b&gt; &lt;p&gt;     Cette option est tr&#xe8;s important, vous pouvez modifier votre nom, ou mot de passe ou les deux. Mais &#xe7;a depend     de votre choix. Si vous souhaitez de modifier les deux s&#xe9;l&#xe9;ctionner l&apos;option Les deux si non s&#xe9;l&#xe9;ctionner     soit nom     soit mot de passe. Au dessous de modifier votre: &lt;/p&gt; &lt;h3&gt;5.Sortir&lt;/h3&gt; &lt;b&gt;V&#xe9;rouiller&lt;/b&gt; &lt;p&gt;     Si vous souhaitez faire une pose ou avoir autre chose &#xe0; faire vous pouvez V&#xe9;rouiller votre application, pour     d&#xe9;v&#xe9;rouiller c&apos;est juste tapez votre mot de passe puis cliquer sur OK. &lt;/p&gt; &lt;p style=&quot;text-align: center;&quot;&gt;Copyright &amp;copy; 3DEV 2025 tous droits r&#xe9;serv&#xe9;s.&lt;/p&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt; &lt;/html&gt;"/>
+                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+                  <Color id="Hand Cursor"/>
+                </Property>
               </Properties>
             </Component>
           </SubComponents>

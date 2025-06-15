@@ -55,33 +55,34 @@ public class Aide extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
+                .addComponent(jLabel1)
                 .addContainerGap())
         );
 
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jScrollPane1.setOpaque(false);
 
         jPanel2.setOpaque(false);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("<html> <ol>     <li><b>Page d'aide</b></li>     <p>         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     </p>     <li><b>Page d'aide</b></li>     <p>         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     </p>     <li><b>Page d'aide</b></li>     <p>         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     </p>     <li><b>Page d'aide</b></li>     <p>         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     </p>     <li><b>Page d'aide</b></li>     <p>         Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod dolor sunt, aliquam voluptates, numquam quaerat         harum         eveniet id illum accusantium sequi magni in quas labore ab dignissimos, sit voluptatibus unde.     </p> </ol>  </html>");
+        jLabel2.setText("<html><br><br><br><br><br> <h3>1.Listes</h3> <b>Residents</b> <p>     Cette liste contient toutes les personnes enregistrées dans résedent. Vous pouvez le trier par nom, prénom     etc...! Et effectuer une recherche par nom prénom etc... </p> <b>Cotisation</b> <p>     Cette liste contient toutes les cotisation enregistrées. Vous pouvez le trier par type, ref     etc...! Et effectuer une recherche en saisisant type,propriétaire etc... </p>  <b>Certificats</b> <p>     Cette liste contient toutes les Certificats enregistrées. Vous pouvez le trier prix, motif     etc...! Et effectuer une recherche par type etc... </p> <h3>2.Nouveau</h3> <b>Parents</b> <p>     Utiliser cette champ pour enregistrée nouveau personne, juste remplir tout les champs puis cliquer sur     enregistrer. </p> <b>Adresse</b> <p>     Utiliser cette champ pour enregistrée l'adresse d'une nouveau personne, juste remplir tout les champs puis     cliquer sur enregistrer. </p>  <b>Cotisation</b> <p>     Utiliser cette champ pour enregistrée nouveau cotisation, juste remplir tout les champs puis cliquer sur     enregistrer. Puis cliquer sur boutton imprimer pour avoir une réçu de votre cotisation. </p> <h3>3.Imprimer</h3> <b>Certificat</b> <p>     Utiliser cette champ pour créer une Certificat, juste remplir tout les champs puis cliquer sur     enregistrer et Puis cliquer sur boutton imprimer pour imprimer votre certificat. </p> <h3>4.Paramètre</h3> <b>Emplacement certificat</b> <p>     C'est juste séléctionner une dossier pour stocker vos donées de certificat. </p> <b>Emplacement réçu</b> <p>     C'est juste séléctionner une dossier pour stocker vos donées de réçu </p>  <b>Compte</b> <p>     Cette option est très important, vous pouvez modifier votre nom, ou mot de passe ou les deux. Mais ça depend     de votre choix. Si vous souhaitez de modifier les deux séléctionner l'option Les deux si non séléctionner     soit nom     soit mot de passe. Au dessous de modifier votre: </p> <h3>5.Sortir</h3> <b>Vérouiller</b> <p>     Si vous souhaitez faire une pose ou avoir autre chose à faire vous pouvez Vérouiller votre application, pour     dévérouiller c'est juste tapez votre mot de passe puis cliquer sur OK. </p> <p style=\"text-align: center;\">Copyright &copy; 3DEV 2025 tous droits réservés.</p><br><br><br><br><br> </html>");
+        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 631, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(513, Short.MAX_VALUE))
+                .addGap(20, 20, 20)
+                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 599, Short.MAX_VALUE)
+                .addContainerGap(20, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 442, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 860, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -104,7 +105,7 @@ public class Aide extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 458, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents

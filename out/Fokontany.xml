@@ -2,8 +2,8 @@
 <launch4jConfig>
   <dontWrapJar>false</dontWrapJar>
   <headerType>gui</headerType>
-  <jar>C:\Users\Bezara\Desktop\Fokontany01\dist\ProjetJavaActe.jar</jar>
-  <outfile>C:\Users\Bezara\Desktop\Fokontany01\out\Fokontany.exe</outfile>
+  <jar>C:\Users\Bezara\Desktop\Fokontany\ProjetJavaActe.jar</jar>
+  <outfile>C:\Users\Bezara\Desktop\Fokontany\Fokontany.exe</outfile>
   <errTitle></errTitle>
   <cmdLine></cmdLine>
   <chdir>.</chdir>
@@ -13,9 +13,9 @@
   <stayAlive>false</stayAlive>
   <restartOnCrash>false</restartOnCrash>
   <manifest></manifest>
-  <icon>C:\Users\Bezara\Desktop\Fokontany01\out\icons8_DOT_96px.ico</icon>
+  <icon>C:\Users\Bezara\Desktop\Fokontany\icons8_Joomla_96px~1.ico</icon>
   <classPath>
-    <mainClass>Main</mainClass>
+    <mainClass>main.Main</mainClass>
     <cp>lib/miglayout-4.0.jar</cp>
     <cp>lib/TimingFramework-0.55.jar</cp>
     <cp>lib/flatlaf-3.5.jar</cp>
@@ -66,12 +66,15 @@
     <cp>lib/fontbox-2.0.34.jar</cp>
     <cp>lib/pdfbox-2.0.34.jar</cp>
     <cp>lib/pdfbox-app-3.0.5.jar</cp>
+    <cp>lib/spring-security-crypto-6.4.4.jar</cp>
+    <cp>lib/Costom.jar</cp>
+    <cp>lib/flatlaf-fonts-roboto-2.137.jar</cp>
   </classPath>
   <jre>
     <path>%JAVA_HOME%;%PATH%</path>
-    <requiresJdk>true</requiresJdk>
+    <requiresJdk>false</requiresJdk>
     <requires64Bit>false</requires64Bit>
-    <minVersion>1.8.0</minVersion>
+    <minVersion></minVersion>
     <maxVersion></maxVersion>
   </jre>
 </launch4jConfig>
