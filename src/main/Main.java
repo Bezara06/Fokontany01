@@ -7,6 +7,7 @@ import Composant.PopupMenu;
 import Evennement.EventMenuSelected;
 import Evennement.EventShowPopupMenu;
 import Evennement.PasswordUtil;
+import Fenetre.Acceuil;
 import Fenetre.Adresse;
 import Fenetre.Aide;
 import Fenetre.Fond;
@@ -19,6 +20,7 @@ import Fenetre.SCertificat;
 import Fenetre.SCotisation;
 import Fenetre.SaisieParent;
 import Fenetre.UserSetting;
+import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
@@ -419,18 +421,13 @@ Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
                 uID = Login.getUsers().getuID();
 
                 System.out.println(uID + uSession + uPassWord);
-                try {
-                    main.showForm(new SaisieParent());
-                } catch (SQLException ex) {
-                    JOptionPane.showMessageDialog(Main.this, "Serveur déconnecté");
-                }
+                main.showForm(new Acceuil());
             });
 //            login = null;
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Serveur déconnecté");
             System.exit(0);
         }
-
     }
 
     @SuppressWarnings("unchecked")
@@ -492,16 +489,16 @@ Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
         //</editor-fold>
 
         //</editor-fold>
-        FlatMacLightLaf.setup();
+//        FlatLaf.registerCustomDefaultsSource("them");
+        FlatIntelliJLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    new Main().setVisible(true);
-                } catch (SQLException ex) {
-                    Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
-                }
+        java.awt.EventQueue.invokeLater(() -> {
+            try {
+                FlatLaf.registerCustomDefaultsSource("them");
+                new Main().setVisible(true);
+
+            } catch (SQLException ex) {
+                Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
             }
         });
     }
